@@ -50,11 +50,26 @@ export const site = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ahmed-wassim-27651b259" },
   ] as const,
 
+  // ── About ─────────────────────────────────────────────
+  aboutPillars: [
+    { label: "ARCHITECTURE", detail: "Clean service boundaries & predictable APIs" },
+    { label: "DATA LAYER", detail: "Schema design, indexing & query performance" },
+    { label: "OPERATIONS", detail: "Containerized builds, health checks & logs" },
+  ] as const,
+
   // ── Empty / offline states ────────────────────────────
   workEmpty: "No projects yet — check back soon.",
   logsEmpty: "No logs yet — check back soon.",
 
   // ── Footer ────────────────────────────────────────────
+  footerMarquee: [
+    "BUILD BOLD • SHIP CLEAN",
+    "CLEAN APIS • SOLID SYSTEMS",
+    "LOW LATENCY • HIGH SIGNAL",
+    "SIMPLE CODE • SHARP SYSTEMS",
+    "ZERO FLUFF • PURE ENGINEERING",
+    "MAKE IT WORK • MAKE IT LAST",
+  ] as const,
   footerCredit: "Built by AHMEDWASSIM",
 } as const
 
