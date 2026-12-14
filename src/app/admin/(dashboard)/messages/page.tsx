@@ -1,25 +1,54 @@
 "use client"
 
 import { useState } from "react"
-import { ChevronDown, ChevronUp } from "lucide-react"
+import { Check, ChevronDown, ChevronUp, Copy, Mail } from "lucide-react"
 import { toast } from "sonner"
-import useSWR from "swr"
+import useSWR, { useSWRConfig } from "swr"
 
 import { PageHeader } from "@/components/admin/PageHeader"
 import { DataList, RowList } from "@/components/admin/DataList"
+import { FilterTabs } from "@/components/admin/FilterTabs"
+import { SearchInput, useListSearch } from "@/hooks/useListSearch"
 import { formatLogDate, timeAgo } from "@/lib/utils"
-import { ADMIN_MESSAGES_KEY, markMessageRead, swrFetcher } from "@/lib/api"
+import {
+  ADMIN_MESSAGES_KEY,
+  DASHBOARD_KEY,
+  markMessageRead,
+  swrFetcher,
+} from "@/lib/api"
 import type { Message } from "@/types/api"
 
+type MessageFilter = "all" | "unread" | "read"
+
 export default function AdminMessagesPage() {
+  const { mutate: globalMutate } = useSWRConfig()
   const { data: messages, isLoading, error, mutate } = useSWR<Message[]>(
     ADMIN_MESSAGES_KEY,
     swrFetcher,
     { shouldRetryOnError: false },
   )
 
+  const [filter, setFilter] = useState<MessageFilter>("all")
   const [expanded, setExpanded] = useState<number | null>(null)
   const [marking, setMarking] = useState<number | null>(null)
+  const [copiedId, setCopiedId] = useState<number | null>(null)
+
+  const allMessages = messages ?? []
+  const unreadCount = allMessages.filter((m) => !m.is_read).length
+  const readCount = allMessages.length - unreadCount
+
+  const byStatus = allMessages.filter((m) => {
+    if (filter === "unread") return !m.is_read
+    if (filter === "read") return m.is_read
+    return true
+  })
+
+  const { query, setQuery, inputRef, filtered } = useListSearch(byStatus, (m) => [
+    m.name,
+    m.email,
+    m.subject,
+    m.body,
+  ])
 
   async function handleMarkRead(msg: Message) {
     if (msg.is_read) return
@@ -36,7 +65,7 @@ export default function AdminMessagesPage() {
     setMarking(null)
 
     if (result.ok) {
-      mutate()
+      await Promise.all([mutate(), globalMutate(DASHBOARD_KEY)])
     } else {
       mutate(
         (current: Message[] | undefined) =>
@@ -47,24 +76,57 @@ export default function AdminMessagesPage() {
     }
   }
 
+  async function handleCopyEmail(msg: Message) {
+    try {
+      await navigator.clipboard.writeText(msg.email)
+      setCopiedId(msg.id)
+      toast.success("Email copied.")
+      setTimeout(() => setCopiedId((prev) => (prev === msg.id ? null : prev)), 1800)
+    } catch {
+      toast.error("Failed to copy email.")
+    }
+  }
+
   return (
     <div className="p-4 sm:p-8">
       <PageHeader kicker="ADMIN" title="MESSAGES" />
 
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <FilterTabs
+          value={filter}
+          onChange={setFilter}
+          options={[
+            { id: "all", label: "ALL", count: allMessages.length },
+            { id: "unread", label: "UNREAD", count: unreadCount },
+            { id: "read", label: "READ", count: readCount },
+          ]}
+        />
+        <SearchInput
+          inputRef={inputRef}
+          value={query}
+          onChange={setQuery}
+          className="border-brutal bg-[var(--panel)] px-3 py-2 font-mono text-sm focus-brutal outline-none w-full sm:w-72"
+        />
+      </div>
+
       <DataList
         isLoading={isLoading}
         error={error}
-        count={messages?.length ?? 0}
-        emptyLabel="No messages yet."
+        count={filtered.length}
+        emptyLabel={
+          query || filter !== "all"
+            ? "No messages match your filter."
+            : "No messages yet."
+        }
       >
         <RowList>
-          {(messages ?? []).map((msg, i) => {
+          {filtered.map((msg, i) => {
             const isExpanded = expanded === msg.id
             return (
               <div
                 key={msg.id}
                 className={
-                  (i === (messages?.length ?? 0) - 1
+                  (i === filtered.length - 1
                     ? ""
                     : "border-b-2 border-[var(--ink)] ") +
                   (!msg.is_read ? "bg-[var(--panel)]" : "")
@@ -134,10 +196,33 @@ export default function AdminMessagesPage() {
                 </div>
 
                 {isExpanded && (
-                  <div className="border-t-2 border-[var(--ink)] px-4 py-4 bg-[var(--bg)]">
-                    <p className="font-mono text-xs text-[var(--muted)] tracking-widest mb-2">
-                      MESSAGE
-                    </p>
+                  <div className="border-t-2 border-[var(--ink)] px-4 py-4 bg-[var(--bg)] space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-mono text-xs text-[var(--muted)] tracking-widest">
+                        RECEIVED {formatLogDate(msg.created_at)}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleCopyEmail(msg)}
+                          className="btn-brutal btn-brutal-panel focus-brutal text-xs px-2.5 py-1 inline-flex items-center gap-1.5"
+                        >
+                          {copiedId === msg.id ? (
+                            <Check size={12} className="text-[var(--success)]" aria-hidden="true" />
+                          ) : (
+                            <Copy size={12} aria-hidden="true" />
+                          )}
+                          {copiedId === msg.id ? "COPIED" : "COPY EMAIL"}
+                        </button>
+                        <a
+                          href={`mailto:${msg.email}?subject=${encodeURIComponent(`Re: ${msg.subject}`)}`}
+                          className="btn-brutal btn-brutal-main focus-brutal text-xs px-2.5 py-1 inline-flex items-center gap-1.5"
+                        >
+                          <Mail size={12} aria-hidden="true" />
+                          REPLY
+                        </a>
+                      </div>
+                    </div>
                     <p className="font-sans text-sm leading-relaxed whitespace-pre-wrap">
                       {msg.body}
                     </p>

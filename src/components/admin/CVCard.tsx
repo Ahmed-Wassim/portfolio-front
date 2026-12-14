@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
+import Link from "next/link"
 import { ChevronDown, Download, ExternalLink, FileText, Upload } from "lucide-react"
 import { toast } from "sonner"
 import useSWR from "swr"
@@ -122,13 +123,23 @@ export function CVCard({ variant = "panel" }: CVCardProps) {
                 OPEN
               </a>
             )}
-            <a
-              href={cvDownloadUrl()}
-              className="btn-brutal btn-brutal-ink focus-brutal text-xs inline-flex items-center gap-2"
-            >
-              <Download size={13} aria-hidden="true" />
-              DOWNLOAD
-            </a>
+            {cv ? (
+              <a
+                href={cvDownloadUrl()}
+                className="btn-brutal btn-brutal-ink focus-brutal text-xs inline-flex items-center gap-2"
+              >
+                <Download size={13} aria-hidden="true" />
+                DOWNLOAD
+              </a>
+            ) : variant === "panel" ? (
+              <Link
+                href="/admin/cv"
+                className="btn-brutal btn-brutal-main focus-brutal text-xs inline-flex items-center gap-2"
+              >
+                <Upload size={13} aria-hidden="true" />
+                UPLOAD CV
+              </Link>
+            ) : null}
           </div>
         </div>
 

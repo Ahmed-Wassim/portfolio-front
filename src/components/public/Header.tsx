@@ -94,10 +94,10 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "font-mono text-xs font-bold tracking-widest px-1 py-0.5 focus-brutal transition-colors",
+                  "font-mono text-xs font-bold tracking-widest px-1 py-0.5 border-b-2 focus-brutal transition-colors",
                   isActive
-                    ? "text-[var(--secondary)]"
-                    : "flash-blue"
+                    ? "text-[var(--secondary)] border-[var(--secondary)]"
+                    : "flash-blue border-transparent"
                 )}
                 aria-current={isActive ? "true" : undefined}
               >

@@ -14,6 +14,7 @@ import { useUnsavedWarning } from "@/hooks/useUnsavedWarning"
 import { useKeyboardSubmit } from "@/hooks/useKeyboardSubmit"
 import {
   ADMIN_ARTICLES_KEY,
+  DASHBOARD_KEY,
   createArticle,
   updateArticle,
 } from "@/lib/api"
@@ -62,7 +63,7 @@ export function ArticleForm({ article }: ArticleFormProps) {
     create: createArticle,
     update: (_id, input) => updateArticle(article!.id, input),
     toInput: (values) => ({ ...values, image: imageFile, tags }),
-    listKeys: [ADMIN_ARTICLES_KEY],
+    listKeys: [ADMIN_ARTICLES_KEY, DASHBOARD_KEY],
     redirectTo: "/admin/articles",
     labels: { create: "Article created.", update: "Article updated." },
     // A slug collision is shown on the field rather than as a toast, so the

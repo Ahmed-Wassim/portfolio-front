@@ -12,6 +12,7 @@ import { useUnsavedWarning } from "@/hooks/useUnsavedWarning"
 import { useKeyboardSubmit } from "@/hooks/useKeyboardSubmit"
 import {
   ADMIN_PROJECTS_KEY,
+  DASHBOARD_KEY,
   createProject,
   updateProject,
 } from "@/lib/api"
@@ -49,7 +50,7 @@ export function ProjectForm({ project }: ProjectFormProps) {
     create: createProject,
     update: (_id, input) => updateProject(project!.id, input),
     toInput: (values) => ({ ...values, image: imageFile, tags }),
-    listKeys: [ADMIN_PROJECTS_KEY],
+    listKeys: [ADMIN_PROJECTS_KEY, DASHBOARD_KEY],
     redirectTo: "/admin/projects",
     labels: { create: "Project created.", update: "Project updated." },
   })

@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: Props) {
 
         {/* Image */}
         <div className="border-brutal shadow-brutal-lg mb-8 overflow-hidden">
-          <ProjectImage image={imgSrc} title={project.title} />
+          <ProjectImage image={imgSrc} title={project.title} seed={project.id} />
         </div>
 
         {/* Meta */}

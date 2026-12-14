@@ -5,6 +5,8 @@ interface ProjectImageProps {
   /** Stored filename, already resolved by uploadUrl or null. */
   image: string | null
   title: string
+  /** Optional seed passed to PlaceholderBlock for distinct geometric covers. */
+  seed?: string | number
 }
 
 /**
@@ -19,10 +21,10 @@ interface ProjectImageProps {
  * served cross-origin from the Go API, and next/image would add an optimizer
  * hop for no benefit here.
  */
-export function ProjectImage({ image, title }: ProjectImageProps) {
+export function ProjectImage({ image, title, seed }: ProjectImageProps) {
   const src = uploadUrl(image)
 
-  if (!src) return <PlaceholderBlock className="w-full" aspect="aspect-video" />
+  if (!src) return <PlaceholderBlock className="w-full" aspect="aspect-video" seed={seed ?? title} />
 
   return (
     <div className="aspect-video w-full overflow-hidden border-b-2 border-[var(--ink)] relative">
@@ -40,7 +42,7 @@ export function ProjectImage({ image, title }: ProjectImageProps) {
         }}
       />
       <div style={{ display: "none" }} className="absolute inset-0">
-        <PlaceholderBlock className="w-full h-full" aspect="" />
+        <PlaceholderBlock className="w-full h-full" aspect="" seed={seed ?? title} />
       </div>
     </div>
   )

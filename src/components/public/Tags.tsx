@@ -19,7 +19,7 @@ export function TagList({
     <ul className={cn("flex flex-wrap gap-1.5", className)}>
       {tags.map((tag) => {
         const body = (
-          <span className="inline-block border-2 border-[var(--ink)] bg-[var(--panel)] px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[var(--ink)] transition-colors hover:bg-[var(--main)]">
+          <span className="inline-block border-2 border-[var(--ink)] bg-[var(--panel)] px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-[var(--ink)] transition-colors hover:bg-[var(--main)] hover:text-[#111111]">
             {tag}
           </span>
         )
@@ -39,6 +39,15 @@ export function TagList({
   )
 }
 
+function filterChipClass(selected: boolean): string {
+  return cn(
+    "border-2 border-[var(--ink)] px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider focus-brutal transition-all",
+    selected
+      ? "bg-[var(--ink)] text-[var(--bg)] translate-x-[2px] translate-y-[2px] shadow-none"
+      : "bg-[var(--panel)] text-[var(--ink)] shadow-[2px_2px_0_var(--ink)] hover:bg-[var(--main)] hover:text-[#111111] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
+  )
+}
+
 /** Click-to-filter bar. `active` is null when no filter is applied. */
 export function TagFilter({
   tags,
@@ -52,7 +61,7 @@ export function TagFilter({
   if (tags.length === 0) return null
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5 mb-6">
+    <div className="flex flex-wrap items-center gap-2 mb-6">
       <span className="font-mono text-[10px] font-bold tracking-widest text-[var(--muted)] mr-1">
         FILTER
       </span>
@@ -60,12 +69,7 @@ export function TagFilter({
         type="button"
         onClick={() => onChange(null)}
         aria-pressed={active === null}
-        className={cn(
-          "border-2 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider focus-brutal",
-          active === null
-            ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]"
-            : "border-[var(--ink)] bg-[var(--panel)] text-[var(--ink)] hover:bg-[var(--main)]",
-        )}
+        className={filterChipClass(active === null)}
       >
         ALL
       </button>
@@ -75,12 +79,7 @@ export function TagFilter({
           type="button"
           onClick={() => onChange(active === tag ? null : tag)}
           aria-pressed={active === tag}
-          className={cn(
-            "border-2 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider focus-brutal",
-            active === tag
-              ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--bg)]"
-              : "border-[var(--ink)] bg-[var(--panel)] text-[var(--ink)] hover:bg-[var(--main)]",
-          )}
+          className={filterChipClass(active === tag)}
         >
           {tag}
         </button>

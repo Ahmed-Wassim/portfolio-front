@@ -5,7 +5,6 @@ import { getArticleBySlug, uploadUrl } from "@/lib/api"
 import { Markdown } from "@/lib/markdown"
 import { TagList } from "@/components/public/Tags"
 import { formatLogDate, readingTime } from "@/lib/utils"
-import { ScrollProgress } from "@/components/ui/ScrollProgress"
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -48,7 +47,6 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <>
-      <ScrollProgress />
       <main id="main" className="mx-auto max-w-3xl px-4 sm:px-6 py-12">
         <Link
           href="/#logs"

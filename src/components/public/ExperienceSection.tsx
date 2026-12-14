@@ -48,7 +48,7 @@ export function ExperienceSection({ experiences, offline }: ExperienceSectionPro
                 <span
                   aria-hidden="true"
                   className={`absolute -left-[32px] sm:-left-[40px] top-1 w-3.5 h-3.5 border-2 border-[var(--ink)] ${
-                    i === 0 ? "bg-[var(--main)]" : "bg-[var(--panel)]"
+                    i === 0 ? "bg-[var(--main)] node-pulse" : "bg-[var(--panel)]"
                   }`}
                 />
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

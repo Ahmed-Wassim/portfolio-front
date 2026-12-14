@@ -18,6 +18,7 @@ import {
   ADMIN_SKILL_CATEGORIES_KEY,
   ADMIN_SKILLS_KEY,
 } from "@/lib/api"
+import { PageHeader } from "@/components/admin/PageHeader"
 import { EmptyState } from "@/components/admin/EmptyState"
 import { ApiErrorBanner } from "@/components/admin/ApiErrorBanner"
 import type { SkillCategory, Skill } from "@/types/api"
@@ -89,10 +90,7 @@ export default function AdminSkillsPage() {
 
   return (
     <div className="p-4 sm:p-8">
-      <div className="border-b-2 border-[var(--ink)] pb-4 mb-6 sm:mb-8">
-        <p className="font-mono text-xs text-[var(--muted)] tracking-widest mb-1">ADMIN</p>
-        <h1 className="font-mono font-black text-2xl tracking-tight">SKILLS</h1>
-      </div>
+      <PageHeader kicker="ADMIN" title="SKILLS" />
 
       {/* Add category form */}
       <form

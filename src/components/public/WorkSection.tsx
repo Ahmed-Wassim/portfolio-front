@@ -49,7 +49,7 @@ export function WorkSection({ projects, offline }: WorkSectionProps) {
               {[0, 1, 2].map((i) => (
                 <Reveal key={i} delay={i * 80}>
                   <div className="border-brutal shadow-brutal bg-[var(--panel)]">
-                    <PlaceholderBlock aspect="aspect-video" className="w-full" />
+                    <PlaceholderBlock aspect="aspect-video" className="w-full" seed={i} />
                     <div className="p-4">
                       <div className="h-3 bg-[var(--ghost)] w-1/3 mb-2" />
                       <div className="h-5 bg-[var(--ghost)] w-3/4 mb-1" />
@@ -81,7 +81,7 @@ export function WorkSection({ projects, offline }: WorkSectionProps) {
                           FEATURED
                         </span>
                       )}
-                      <ProjectImage image={project.image} title={project.title} />
+                      <ProjectImage image={project.image} title={project.title} seed={project.id} />
                       <div className="p-4 flex flex-col flex-1">
                         <p className="font-mono text-xs text-[var(--muted)] tracking-widest mb-1">
                           {String(i + 1).padStart(2, "0")} /
