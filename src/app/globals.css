@@ -432,3 +432,68 @@ header, footer, aside, nav,
     cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><rect width='18' height='18' x='3' y='3' fill='%23FFD23F' stroke='%23111111' stroke-width='2'/></svg>") 12 12, pointer;
   }
 }
+
+/* ── Marquee ───────────────────────────────────── */
+.marquee {
+  overflow: hidden;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 120s linear infinite;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+  flex-shrink: 0;
+}
+
+.marquee__group--grouped {
+  gap: 5rem;
+  padding-right: 5rem;
+}
+
+.marquee__set {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.marquee__item {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marquee__item::after {
+  content: "✦";
+  margin-left: 1.25rem;
+  color: var(--muted);
+}
+
+.marquee__set .marquee__item:last-child::after {
+  content: none;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}

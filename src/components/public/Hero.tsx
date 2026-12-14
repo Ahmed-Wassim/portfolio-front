@@ -11,6 +11,8 @@ interface HeroProps {
 }
 
 export function Hero({ apiOnline, tagline, stack }: HeroProps) {
+  const repeats = stack.length > 0 ? Array.from({ length: 12 }, (_, idx) => idx) : []
+
   return (
     <section className="relative overflow-hidden border-b-2 border-[var(--ink)] bg-dots">
       {/* Deco shapes — pointer-events:none, hidden below sm */}
@@ -34,12 +36,14 @@ export function Hero({ apiOnline, tagline, stack }: HeroProps) {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-24 lg:py-32">
-        {/* Status pill */}
-        <div className="mb-8">
+        <div className="mb-8 flex flex-wrap items-center gap-3">
           <StatusPill
             status={apiOnline ? "online" : "offline"}
             label={apiOnline ? site.statusOnline : site.statusOffline}
           />
+          <span className="font-mono text-xs font-bold tracking-widest border-2 border-[var(--ink)] bg-[var(--panel)] px-2 py-1 shadow-[3px_3px_0_var(--ink)]">
+            01 / INTRO
+          </span>
         </div>
 
         {/* Role — mixed filled + outline */}
@@ -53,17 +57,18 @@ export function Hero({ apiOnline, tagline, stack }: HeroProps) {
           </span>
         </h1>
 
-        {/* Yellow tagline slab */}
-        <div
-          className="border-2 border-[#111111] bg-[var(--main)] inline-block px-5 py-4 mb-10 max-w-2xl"
-          style={{ boxShadow: "8px 8px 0 #111111" }}
-        >
-          <p className="font-mono font-bold text-[#111111] text-[clamp(0.85rem,2vw,1.125rem)] leading-snug">
-            {tagline}
-          </p>
-          <p className="font-mono text-xs text-[#111111] mt-2 tracking-widest opacity-70">
-            {stack.join(" · ")}
-          </p>
+        <div className="relative inline-block max-w-2xl mb-10">
+          <div
+            className="border-2 border-[#111111] bg-[var(--main)] px-5 py-4"
+            style={{ boxShadow: "8px 8px 0 #111111" }}
+          >
+            <p className="font-mono font-bold text-[#111111] text-[clamp(0.85rem,2vw,1.125rem)] leading-snug">
+              {tagline}
+            </p>
+            <p className="font-mono text-xs text-[#111111] mt-2 tracking-widest opacity-70">
+              {stack.join(" · ")}
+            </p>
+          </div>
         </div>
 
         {/* CTAs — VIEW WORK scrolls to section, VIEW CV opens framed page */}
@@ -74,6 +79,33 @@ export function Hero({ apiOnline, tagline, stack }: HeroProps) {
           <Link href="/cv" className="btn-brutal btn-brutal-panel focus-brutal">
             {site.ctaSecondary}
           </Link>
+        </div>
+      </div>
+
+      <div className="border-t-2 border-[var(--ink)] bg-[var(--panel)] py-3" aria-hidden="true">
+        <div className="marquee">
+          <div className="marquee__track">
+            {(["a", "b"] as const).map((half) => (
+              <div
+                key={half}
+                className="marquee__group marquee__group--grouped"
+                aria-hidden={half === "b" ? true : undefined}
+              >
+                {repeats.map((groupIdx) => (
+                  <div key={`${half}-group-${groupIdx}`} className="marquee__set">
+                    {stack.map((item, itemIdx) => (
+                      <span
+                        key={`${half}-${groupIdx}-${item}-${itemIdx}`}
+                        className="marquee__item"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
