@@ -421,11 +421,11 @@ header, footer, aside, nav,
 /* ── Custom brutal cursor ───────────────────────── */
 @media (pointer: fine) {
   body {
-    cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><rect width='14' height='14' x='3' y='3' fill='%23111111' stroke='%23FFFDF5' stroke-width='1'/></svg>") 10 10, auto;
+    cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><rect width='14' height='14' x='3' y='3' fill='%23FFFDF5' stroke='%23111111' stroke-width='1'/></svg>") 10 10, auto;
   }
 
   [data-theme="dark"] body {
-    cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><rect width='14' height='14' x='3' y='3' fill='%23F7F5ED' stroke='%23111111' stroke-width='1'/></svg>") 10 10, auto;
+    cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><rect width='14' height='14' x='3' y='3' fill='none' stroke='%23F7F5ED' stroke-width='1'/></svg>") 10 10, auto;
   }
 
   a, button, [role='button'], summary, select, label, input[type='checkbox'], input[type='radio'], input[type='submit'], input[type='button'] {
