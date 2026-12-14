@@ -61,12 +61,19 @@ export default async function Home() {
   const skillCategoryList: SkillCategory[] | null = skillsData?.length ? skillsData : null
   const experienceList: Experience[] | null = experiencesData?.length ? experiencesData : null
 
+  const heroStats = {
+    projects: projects ? projects.length : null,
+    articles: articles ? articles.length : null,
+    skillGroups: skillCategoryList ? skillCategoryList.length : null,
+    experiences: experienceList ? experienceList.length : null,
+  }
+
   return (
     <main id="main">
-      <Hero apiOnline={apiOnline} tagline={tagline} stack={stack} />
+      <Hero apiOnline={apiOnline} tagline={tagline} stack={stack} stats={heroStats} />
       <WorkSection projects={projects} offline={projectsOffline} />
       <LogsSection articles={articles} offline={articlesOffline} />
-      <AboutSection paragraphs={aboutParagraphs} offline={aboutOffline} />
+      <AboutSection paragraphs={aboutParagraphs} offline={aboutOffline} stack={stack} />
       <SkillsSection categories={skillCategoryList} offline={skillsOffline} />
       <ExperienceSection experiences={experienceList} offline={experiencesOffline} />
       <HireMeSection />
