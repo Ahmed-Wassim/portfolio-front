@@ -4,6 +4,7 @@
  */
 
 export const site = {
+  url: "https://ahmedwassim.com",
   // ── Header ────────────────────────────────────────────
   windowTitle: "AHMEDWASSIM.exe",
 
@@ -30,7 +31,6 @@ export const site = {
 
   /** Secondary CTA */
   ctaSecondary: "DOWNLOAD CV ↓",
-  ctaSecondaryHref: "/cv.pdf",
 
   // ── Nav ───────────────────────────────────────────────
   nav: [

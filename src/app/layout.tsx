@@ -3,6 +3,7 @@ import type { ReactNode } from "react"
 import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google"
 import { ThemeProvider } from "@/lib/theme"
 import { NavProgress } from "@/components/ui/NavProgress"
+import { site } from "@/config/site"
 import "./globals.css"
 
 const ibmPlexMono = IBM_Plex_Mono({
@@ -19,9 +20,29 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 })
 
+const description =
+  "Backend Software Engineer — Laravel · Go · PostgreSQL · Redis · Docker"
+
 export const metadata: Metadata = {
-  title: "AHMEDWASSIM.exe",
-  description: "Backend Software Engineer — Laravel · Go · PostgreSQL · Redis · Docker",
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.windowTitle,
+    template: `%s · ${site.windowTitle}`,
+  },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: site.windowTitle,
+    title: site.windowTitle,
+    description,
+  },
+  twitter: {
+    card: "summary",
+    title: site.windowTitle,
+    description,
+  },
 }
 
 // Injected before first paint — sets data-theme on <html> with no flash.
