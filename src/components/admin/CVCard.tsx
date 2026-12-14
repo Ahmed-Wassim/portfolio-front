@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { Download, ExternalLink, FileText, Upload } from "lucide-react"
+import { ChevronDown, Download, ExternalLink, FileText, Upload } from "lucide-react"
 import { toast } from "sonner"
 import useSWR from "swr"
 
@@ -27,6 +27,7 @@ export function CVCard({ variant = "panel" }: CVCardProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [file, setFile] = useState<File | null>(null)
   const [isUploading, setUploading] = useState(false)
+  const [showPreview, setShowPreview] = useState(false)
 
   const preview = cv ? cvPreviewUrl(cv.file_name) : null
 
@@ -94,6 +95,22 @@ export function CVCard({ variant = "panel" }: CVCardProps) {
           </div>
 
           <div className="flex flex-wrap gap-2">
+            {preview && variant === "panel" && (
+              <button
+                type="button"
+                onClick={() => setShowPreview((v) => !v)}
+                aria-expanded={showPreview}
+                aria-controls="cv-preview"
+                className="btn-brutal btn-brutal-panel focus-brutal text-xs inline-flex items-center gap-2"
+              >
+                <ChevronDown
+                  size={13}
+                  aria-hidden="true"
+                  className={showPreview ? "rotate-180 transition-transform" : "transition-transform"}
+                />
+                {showPreview ? "HIDE PREVIEW" : "SHOW PREVIEW"}
+              </button>
+            )}
             {preview && (
               <a
                 href={preview}
@@ -117,8 +134,9 @@ export function CVCard({ variant = "panel" }: CVCardProps) {
 
         {/* Chrome refuses to render cross-origin PDFs in an iframe, so the OPEN
             button above is the reliable path there. */}
-        {preview && variant === "panel" && (
+        {preview && variant === "panel" && showPreview && (
           <iframe
+            id="cv-preview"
             src={preview}
             title="CV preview"
             className="block h-[70vh] w-full border-0 border-t-2 border-[var(--ink)] bg-[var(--bg)]"
