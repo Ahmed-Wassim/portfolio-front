@@ -35,6 +35,7 @@ export function WorkSection({ projects, offline }: WorkSectionProps) {
     <Section
       id="work"
       title="WORK"
+      index="02"
       aside={
         offline && <StatusPill status="offline" label={site.statusOffline} />
       }
@@ -73,15 +74,17 @@ export function WorkSection({ projects, offline }: WorkSectionProps) {
                   <Reveal key={project.id} delay={i * 80}>
                     <Link
                       href={`/projects/${project.id}`}
-                      className="block border-brutal shadow-brutal bg-[var(--panel)] hover:shadow-brutal-lg transition-shadow focus-brutal group"
+                      className="block border-brutal shadow-brutal bg-[var(--panel)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg transition-all focus-brutal group relative"
                     >
+                      {project.featured && (
+                        <span className="absolute right-3 top-3 z-10 border-2 border-[#111111] bg-[var(--main)] px-2 py-1 font-mono text-[10px] font-bold tracking-widest text-[#111111] shadow-[3px_3px_0_#111111]">
+                          FEATURED
+                        </span>
+                      )}
                       <ProjectImage image={project.image} title={project.title} />
                       <div className="p-4">
                         <p className="font-mono text-xs text-[var(--muted)] tracking-widest mb-1">
                           {String(i + 1).padStart(2, "0")} /
-                          {project.featured && (
-                            <span className="ml-2 text-[var(--small)]">FEATURED</span>
-                          )}
                         </p>
                         <h3 className="font-mono font-bold text-sm tracking-tight line-clamp-2 group-hover:text-[var(--secondary)] transition-colors">
                           {project.title.toUpperCase()}
