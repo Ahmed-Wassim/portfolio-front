@@ -37,25 +37,37 @@ export function ExperienceSection({ experiences, offline }: ExperienceSectionPro
           </p>
         </div>
       ) : (
-        <div className="space-y-0">
+        <div className="relative border-l-2 border-[var(--ink)] pl-6 sm:pl-8 ml-2 space-y-8">
           {experiences.map((row, i) => (
             <Reveal key={row.id} delay={i * 80}>
-              <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-[var(--ghost)] py-5">
-                <span className="font-mono text-xs text-[var(--muted)] tracking-widest shrink-0 w-36">
-                  {row.period}
-                </span>
-                <span className="font-mono font-black text-lg tracking-tight">
-                  {row.company.toUpperCase()}
-                </span>
-                <span className="font-mono text-sm font-bold tracking-widest text-[var(--muted)]">
-                  {row.role.toUpperCase()}
-                </span>
+              <div
+                className={`relative ${
+                  i < experiences.length - 1 ? "border-b border-[var(--ghost)] pb-6" : ""
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[32px] sm:-left-[40px] top-1 w-3.5 h-3.5 border-2 border-[var(--ink)] ${
+                    i === 0 ? "bg-[var(--main)]" : "bg-[var(--panel)]"
+                  }`}
+                />
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <span className="border-2 border-[var(--ink)] bg-[var(--panel)] px-2 py-0.5 font-mono text-xs font-bold tracking-widest shrink-0">
+                    {row.period}
+                  </span>
+                  <span className="font-mono font-black text-lg tracking-tight">
+                    {row.company.toUpperCase()}
+                  </span>
+                  <span className="font-mono text-sm font-bold tracking-widest text-[var(--muted)]">
+                    {row.role.toUpperCase()}
+                  </span>
+                </div>
+                {row.description && (
+                  <p className="font-sans text-sm text-[var(--muted)] pt-3 max-w-2xl leading-relaxed">
+                    {row.description}
+                  </p>
+                )}
               </div>
-              {row.description && (
-                <p className="font-sans text-sm text-[var(--muted)] pt-3 pb-5 max-w-xl">
-                  {row.description}
-                </p>
-              )}
             </Reveal>
           ))}
         </div>

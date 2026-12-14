@@ -6,7 +6,7 @@ interface SectionProps {
   index?: string
   aside?: ReactNode
   divided?: boolean
-  tone?: "default" | "dots" | "panel"
+  tone?: "default" | "dots" | "grid" | "panel"
   children: ReactNode
   className?: string
 }
@@ -22,7 +22,13 @@ export function Section({
   className = "",
 }: SectionProps) {
   const toneClass =
-    tone === "dots" ? "bg-dots" : tone === "panel" ? "bg-[var(--panel)]" : "bg-[var(--bg)]"
+    tone === "dots"
+      ? "bg-dots"
+      : tone === "grid"
+        ? "bg-grid"
+        : tone === "panel"
+          ? "bg-[var(--panel)]"
+          : "bg-[var(--bg)]"
 
   return (
     <section
