@@ -30,6 +30,14 @@ export function apiBase() {
   return base.replace(/\/$/, "")
 }
 
+function fetchBase() {
+  if (typeof window === "undefined") {
+    const internal = process.env.PORTFOLIO_API_INTERNAL_URL
+    if (internal) return internal.replace(/\/$/, "")
+  }
+  return apiBase()
+}
+
 /**
  * Resolves a stored filename to a displayable URL.
  *
@@ -86,7 +94,7 @@ export async function request<T>(
 
   let res: Response
   try {
-    res = await fetch(`${apiBase()}${path}`, init)
+    res = await fetch(`${fetchBase()}${path}`, init)
   } catch {
     // Network failure or aborted server render — treat as "not found" rather
     // than throwing, so one dead endpoint cannot take down a whole page.
