@@ -37,55 +37,75 @@ export function HireMeSection() {
   }
 
   return (
-    <Section id="hire" title="HIRE ME">
-      <div className="max-w-xl">
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-          <TextField
-            label="NAME"
-            type="text"
-            autoComplete="name"
-            disabled={isSubmitting}
-            error={errors.name?.message}
-            aria-invalid={!!errors.name}
-            {...register("name")}
-          />
+    <Section id="hire" title="HIRE ME" index="07" tone="dots">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] items-start">
+        <div className="max-w-xl">
+          <div className="inline-block border-2 border-[var(--ink)] bg-[var(--main)] px-3 py-2 shadow-[4px_4px_0_#111111] mb-5 rotate-[-2deg]">
+            <p className="font-mono text-xs font-black tracking-widest text-[#111111]">LET&apos;S BUILD SOMETHING SOLID</p>
+          </div>
+          <p className="font-sans text-base leading-relaxed max-w-md mb-4">
+            Have a backend, product, or platform idea? Send the details and I&apos;ll get back to you.
+          </p>
+          <p className="font-mono text-xs text-[var(--muted)] tracking-widest">
+            / RESPONSE: ASAP
+          </p>
+        </div>
 
-          <TextField
-            label="EMAIL"
-            type="email"
-            autoComplete="email"
-            disabled={isSubmitting}
-            error={errors.email?.message}
-            aria-invalid={!!errors.email}
-            {...register("email")}
-          />
+        <div className="border-brutal bg-[var(--panel)] shadow-brutal-lg">
+          <div className="flex items-center gap-2 border-b-2 border-[var(--ink)] px-4 py-3 bg-[var(--bg)]">
+            <span className="w-3 h-3 rounded-full bg-[var(--danger)] border border-[var(--ink)]" aria-hidden="true" />
+            <span className="w-3 h-3 rounded-full bg-[var(--main)] border border-[var(--ink)]" aria-hidden="true" />
+            <span className="w-3 h-3 rounded-full bg-[var(--status-online)] border border-[var(--ink)]" aria-hidden="true" />
+            <p className="ml-2 font-mono text-xs font-bold tracking-widest">MESSAGE.exe</p>
+          </div>
+          <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5 p-5 sm:p-6">
+            <TextField
+              label="NAME"
+              type="text"
+              autoComplete="name"
+              disabled={isSubmitting}
+              error={errors.name?.message}
+              aria-invalid={!!errors.name}
+              {...register("name")}
+            />
 
-          <TextField
-            label="SUBJECT"
-            type="text"
-            disabled={isSubmitting}
-            error={errors.subject?.message}
-            aria-invalid={!!errors.subject}
-            {...register("subject")}
-          />
+            <TextField
+              label="EMAIL"
+              type="email"
+              autoComplete="email"
+              disabled={isSubmitting}
+              error={errors.email?.message}
+              aria-invalid={!!errors.email}
+              {...register("email")}
+            />
 
-          <TextAreaField
-            label="MESSAGE"
-            rows={6}
-            disabled={isSubmitting}
-            error={errors.body?.message}
-            aria-invalid={!!errors.body}
-            {...register("body")}
-          />
+            <TextField
+              label="SUBJECT"
+              type="text"
+              disabled={isSubmitting}
+              error={errors.subject?.message}
+              aria-invalid={!!errors.subject}
+              {...register("subject")}
+            />
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="btn-brutal btn-brutal-main focus-brutal disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-x-0 disabled:translate-y-0 disabled:shadow-brutal"
-          >
-            {isSubmitting ? "SENDING…" : "SEND MESSAGE"}
-          </button>
-        </form>
+            <TextAreaField
+              label="MESSAGE"
+              rows={6}
+              disabled={isSubmitting}
+              error={errors.body?.message}
+              aria-invalid={!!errors.body}
+              {...register("body")}
+            />
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="btn-brutal btn-brutal-main focus-brutal disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-x-0 disabled:translate-y-0 disabled:shadow-brutal"
+            >
+              {isSubmitting ? "SENDING…" : "SEND MESSAGE"}
+            </button>
+          </form>
+        </div>
       </div>
     </Section>
   )
