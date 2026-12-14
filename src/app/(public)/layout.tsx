@@ -3,6 +3,7 @@ import { Toaster } from "sonner"
 import { Header } from "@/components/public/Header"
 import { Footer, type FooterSocial } from "@/components/public/Footer"
 import { BackToTop } from "@/components/ui/BackToTop"
+import { ScrollProgress } from "@/components/ui/ScrollProgress"
 import { listSocials } from "@/lib/api"
 
 /**
@@ -32,6 +33,7 @@ export default async function PublicLayout({
   return (
     <>
       <Toaster position="bottom-right" richColors />
+      <ScrollProgress />
       <Header />
       {children}
       <Footer socials={socials} />

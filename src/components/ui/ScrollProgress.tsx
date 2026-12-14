@@ -12,6 +12,7 @@ export function ScrollProgress() {
       const total = el.scrollHeight - el.clientHeight
       setProgress(total > 0 ? (scrolled / total) * 100 : 0)
     }
+    onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
@@ -23,7 +24,6 @@ export function ScrollProgress() {
       style={{
         width: `${progress}%`,
         transition: "width 80ms linear",
-        boxShadow: "0 0 6px var(--main)",
       }}
     />
   )
