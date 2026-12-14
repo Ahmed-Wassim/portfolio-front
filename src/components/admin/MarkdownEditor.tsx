@@ -232,14 +232,14 @@ export function MarkdownEditor({
                   onClick={() => handleTool(tool)}
                   className={cn(
                     "relative px-2.5 py-1.5 font-mono text-[11px] font-bold tracking-wider whitespace-nowrap",
-                    "border-2 border-brutal bg-[var(--bg)] text-[var(--ink)]",
-                    "hover:bg-[var(--main)] hover:shadow-[3px_3px_0_var(--ink)]",
-                    // z-10 keeps the hover shadow and focus ring from being clipped
-                    // or overlapped by the next button in the row.
+                    "border-2 border-brutal",
+                    tool.kind === "image"
+                      ? "bg-[var(--main)] text-[#111111]"
+                      : "bg-[var(--bg)] text-[var(--ink)]",
+                    "hover:bg-[var(--main)] hover:text-[#111111] hover:shadow-[3px_3px_0_var(--ink)]",
                     "hover:z-10 focus-visible:z-10",
                     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--main)]",
-                    "disabled:opacity-40 disabled:hover:bg-[var(--bg)] disabled:hover:shadow-none",
-                    tool.kind === "image" && "bg-[var(--main)]",
+                    "disabled:opacity-40 disabled:hover:bg-[var(--bg)] disabled:hover:text-[var(--ink)] disabled:hover:shadow-none",
                   )}
                 >
                   {tool.kind === "image" && uploading ? "UPLOADING…" : tool.label}
