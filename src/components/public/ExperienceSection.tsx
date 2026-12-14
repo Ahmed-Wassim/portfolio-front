@@ -1,18 +1,40 @@
 import { Section } from "@/components/ui/Section"
 import { Reveal } from "@/components/ui/Reveal"
+import { StatusPill } from "@/components/public/StatusPill"
+import { site } from "@/config/site"
 import type { Experience } from "@/types/api"
 
 interface ExperienceSectionProps {
-  experiences: Experience[]
+  experiences: Experience[] | null
+  offline: boolean
 }
 
-export function ExperienceSection({ experiences }: ExperienceSectionProps) {
+export function ExperienceSection({ experiences, offline }: ExperienceSectionProps) {
+  const isEmpty = !experiences || experiences.length === 0
+
   return (
-    <Section title="EXPERIENCE">
-      {experiences.length === 0 ? (
-        <p className="font-mono text-xs text-[var(--muted)] tracking-widest">
-          No experience listed yet.
-        </p>
+    <Section
+      id="experience"
+      title="EXPERIENCE"
+      aside={offline ? <StatusPill status="offline" label={site.statusOffline} /> : undefined}
+    >
+      {isEmpty ? (
+        <div className="space-y-0">
+          {[0, 1].map((i) => (
+            <div
+              key={i}
+              className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-[var(--ghost)] py-5"
+              style={{ opacity: 1 - i * 0.25 }}
+            >
+              <div className="h-3 w-28 bg-[var(--ghost)] shrink-0" aria-hidden="true" />
+              <div className="h-4 w-40 bg-[var(--ghost)]" aria-hidden="true" />
+              <div className="h-3 w-24 bg-[var(--ghost)]" aria-hidden="true" />
+            </div>
+          ))}
+          <p className="font-mono text-xs text-[var(--muted)] mt-6 tracking-widest">
+            / EXPERIENCE PENDING
+          </p>
+        </div>
       ) : (
         <div className="space-y-0">
           {experiences.map((row, i) => (

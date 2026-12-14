@@ -43,32 +43,6 @@ export const site = {
   hireMeLabel: "HIRE ME",
   hireMeHref: "#hire",
 
-  // ── About ─────────────────────────────────────────────
-  // Fallback shown when the API is unavailable. Keep at least one entry.
-  about: [
-    "Backend engineer focused on building reliable, scalable systems that hold up under real-world pressure.",
-    "I work primarily with Go and Laravel, designing REST APIs and microservices backed by PostgreSQL and Redis.",
-    "I care about clean architecture — clear boundaries, minimal coupling, and code that the next person can actually read.",
-    "Currently working at Travware as a Backend Developer, shipping production features and improving internal tooling.",
-    "Outside of work I explore open-source projects, study distributed systems, and occasionally write about what I build.",
-  ] as const,
-
-  // ── Skills ────────────────────────────────────────────
-  // Fallback shown when the API is unavailable or not yet seeded.
-  skills: [
-    { category: "LANGUAGES", items: ["Go", "PHP", "TypeScript", "SQL"] },
-    { category: "FRAMEWORKS", items: ["Gin", "Laravel", "Next.js"] },
-    { category: "DATA", items: ["PostgreSQL", "Redis", "GORM"] },
-    { category: "INFRA", items: ["Docker", "Linux", "Nginx"] },
-    { category: "TOOLS", items: ["Git", "REST APIs", "JWT"] },
-  ] as const,
-
-  // ── Experience ────────────────────────────────────────
-  // Fallback shown when the API is unavailable or not yet seeded.
-  experience: [
-    { period: "2025 — PRESENT", company: "TRAVWARE", role: "BACKEND DEVELOPER" },
-  ] as const,
-
   // ── Socials ───────────────────────────────────────────
   // Fallback shown when the API is unavailable.
   socials: [
