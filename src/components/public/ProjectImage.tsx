@@ -30,7 +30,7 @@ export function ProjectImage({ image, title }: ProjectImageProps) {
       <img
         src={src}
         alt={title}
-        className="w-full h-full object-cover"
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
         onError={(e) => {
           // Swap in the placeholder sibling without unmounting the subtree.
           const target = e.currentTarget

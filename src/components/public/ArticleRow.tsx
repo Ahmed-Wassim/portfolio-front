@@ -27,9 +27,9 @@ export function ArticleRow({
   const body = (
     <Link
       href={`/articles/${article.slug}`}
-      className="block border-b border-[var(--ghost)] py-4 flash-blue focus-brutal group"
+      className="block border-b border-[var(--ghost)] py-4 px-2 -mx-2 hover:bg-[var(--bg)] transition-colors flash-blue focus-brutal group"
     >
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-4 sm:gap-6">
         <span className="font-mono text-xs text-[var(--muted)] shrink-0 tracking-widest">
           [{formatLogDate(article.created_at)}]
         </span>
@@ -38,6 +38,12 @@ export function ArticleRow({
         </span>
         <span className="font-mono text-xs text-[var(--muted)] shrink-0 hidden sm:block">
           {readingTime(article.content)}
+        </span>
+        <span
+          aria-hidden="true"
+          className="font-mono text-xs font-bold text-[var(--muted)] shrink-0 group-hover:text-[var(--secondary)] group-hover:translate-x-0.5 transition-all"
+        >
+          →
         </span>
       </div>
       {showTags && article.tags.length > 0 && (
