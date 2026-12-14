@@ -15,6 +15,7 @@ export function AboutSection({ paragraphs, offline }: AboutSectionProps) {
     <Section
       id="about"
       title="ABOUT"
+      index="04"
       aside={offline ? <StatusPill status="offline" label={site.statusOffline} /> : undefined}
     >
       {isEmpty ? (

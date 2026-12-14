@@ -16,6 +16,7 @@ export function ExperienceSection({ experiences, offline }: ExperienceSectionPro
     <Section
       id="experience"
       title="EXPERIENCE"
+      index="06"
       aside={offline ? <StatusPill status="offline" label={site.statusOffline} /> : undefined}
     >
       {isEmpty ? (

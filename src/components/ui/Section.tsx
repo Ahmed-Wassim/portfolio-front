@@ -1,19 +1,12 @@
 import type { ReactNode } from "react"
 
-/**
- * The section shell used across the public poster. The wrapper element, the
- * container width and the vertical rhythm were repeated in six sections, so a
- * change to the page gutters had to be made in six places.
- */
 interface SectionProps {
-  /** Anchor id, also used for header scroll-spy and skip links. */
   id?: string
-  /** Rendered as the "/ NAME" heading. */
   title: string
-  /** Trailing content in the header row, e.g. a link or status pill. */
+  index?: string
   aside?: ReactNode
-  /** Drops the divider for sections that intentionally follow another. */
   divided?: boolean
+  tone?: "default" | "dots" | "panel"
   children: ReactNode
   className?: string
 }
@@ -21,26 +14,48 @@ interface SectionProps {
 export function Section({
   id,
   title,
+  index,
   aside,
   divided = true,
+  tone = "default",
   children,
   className = "",
 }: SectionProps) {
+  const toneClass =
+    tone === "dots" ? "bg-dots" : tone === "panel" ? "bg-[var(--panel)]" : "bg-[var(--bg)]"
+
   return (
     <section
       id={id}
       className={[
         id ? "section-anchor" : "",
         divided ? "border-b-2 border-[var(--ink)]" : "",
+        toneClass,
+        "relative overflow-hidden",
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      <div className={`mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-16 ${className ?? ""}`}>
-        <div className="flex items-center justify-between mb-6 sm:mb-10 border-b-2 border-[var(--ink)] pb-4">
-          <h2 className="font-mono font-black text-2xl tracking-tight">
-            / {title}
-          </h2>
+      {index && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-4 top-4 sm:right-8 sm:top-6 font-mono font-black text-[clamp(3rem,10vw,7rem)] leading-none text-[var(--ghost)]"
+        >
+          {index}
+        </div>
+      )}
+      <div className={`relative mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-16 ${className ?? ""}`}>
+        <div className="flex items-center justify-between mb-6 sm:mb-10 border-b-2 border-[var(--ink)] pb-4 gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            {index && (
+              <span className="hidden sm:inline-block font-mono text-xs font-bold tracking-widest border-2 border-[var(--ink)] bg-[var(--main)] text-[#111111] px-2 py-1 shadow-[3px_3px_0_#111111]">
+                {index}
+              </span>
+            )}
+            <h2 className="font-mono font-black text-2xl tracking-tight">
+              / {title}
+            </h2>
+          </div>
           {aside}
         </div>
         {children}

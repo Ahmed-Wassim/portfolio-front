@@ -18,6 +18,8 @@ export function LogsSection({ articles, offline }: LogsSectionProps) {
     <Section
       id="logs"
       title="LOGS"
+      index="03"
+      tone="panel"
       aside={
         <div className="flex items-center gap-4">
           {!isEmpty && (
