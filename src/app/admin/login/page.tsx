@@ -9,6 +9,7 @@ import { toast } from "sonner"
 import { Toaster } from "sonner"
 import { login, getToken } from "@/lib/api"
 import { site } from "@/config/site"
+import { ThemeToggle } from "@/components/ui/ThemeToggle"
 
 const schema = z.object({
   email: z.string().email(),
@@ -49,12 +50,17 @@ export default function LoginPage() {
         className="min-h-dvh bg-[var(--bg)] flex items-center justify-center px-4 bg-dots"
       >
         <div className="border-brutal shadow-brutal-lg bg-[var(--panel)] p-8 w-full max-w-sm">
-          <p className="font-mono text-xs text-[var(--muted)] tracking-widest mb-1">
-            ADMIN
-          </p>
-          <h1 className="font-mono font-black text-2xl tracking-tight mb-8">
-            {site.windowTitle}
-          </h1>
+          <div className="flex items-start justify-between gap-4 mb-8">
+            <div>
+              <p className="font-mono text-xs text-[var(--muted)] tracking-widest mb-1">
+                ADMIN
+              </p>
+              <h1 className="font-mono font-black text-2xl tracking-tight">
+                {site.windowTitle}
+              </h1>
+            </div>
+            <ThemeToggle />
+          </div>
 
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
             <div>

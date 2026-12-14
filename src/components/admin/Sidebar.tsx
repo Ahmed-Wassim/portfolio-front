@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { LayoutDashboard, FolderKanban, FileText, Inbox, LogOut, User, BookOpen, Wrench, Briefcase, Share2, FileDown, Tags } from "lucide-react"
 import { clearToken } from "@/lib/api"
 import { cn } from "@/lib/utils"
+import { ThemeToggle } from "@/components/ui/ThemeToggle"
 
 interface SidebarProps {
   unreadCount: number
@@ -38,11 +39,17 @@ export function Sidebar({ unreadCount }: SidebarProps) {
       <div className="border-b-2 border-[var(--ink)] px-4 py-4 flex items-center justify-center sm:justify-start">
         <div className="hidden sm:block">
           <p className="font-mono text-xs text-[var(--muted)] tracking-widest">ADMIN</p>
-          <p className="font-mono font-black text-sm tracking-tight">AHMEDWASSIM.exe</p>
+          <Link href="/" className="font-mono font-black text-sm tracking-tight flash-blue focus-brutal">
+            AHMEDWASSIM.exe
+          </Link>
         </div>
-        <p aria-hidden="true" className="sm:hidden font-mono font-black text-sm bg-[var(--main)] text-[#111111] border-brutal px-1.5 py-0.5">
+        <Link
+          href="/"
+          aria-label="Go to main site"
+          className="sm:hidden font-mono font-black text-sm bg-[var(--main)] text-[#111111] border-brutal px-1.5 py-0.5 focus-brutal"
+        >
           A
-        </p>
+        </Link>
       </div>
 
       <nav className="flex-1 py-4 overflow-y-auto" aria-label="Admin navigation">
@@ -72,7 +79,13 @@ export function Sidebar({ unreadCount }: SidebarProps) {
         })}
       </nav>
 
-      <div className="border-t-2 border-[var(--ink)] p-4 flex justify-center sm:justify-start">
+      <div className="border-t-2 border-[var(--ink)] p-2 sm:p-4 flex flex-col items-center sm:items-start gap-2">
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <span className="hidden sm:inline font-mono text-xs font-bold tracking-widest text-[var(--muted)]">
+            THEME
+          </span>
+        </div>
         <button
           onClick={logout}
           title="Logout"
