@@ -34,10 +34,10 @@ export const site = {
 
   // ── Nav ───────────────────────────────────────────────
   nav: [
+    { label: "/WORK", href: "#work" },
+    { label: "/LOGS", href: "#logs" },
     { label: "/ABOUT", href: "#about" },
     { label: "/SKILLS", href: "#skills" },
-    { label: "/LOGS", href: "#logs" },
-    { label: "/WORK", href: "#work" },
   ] as const,
 
   hireMeLabel: "HIRE ME",
