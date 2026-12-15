@@ -16,18 +16,9 @@ import {
 import { site } from "@/config/site"
 import type { SkillCategory, Experience } from "@/types/api"
 
-/**
- * Public content is revalidated on an interval rather than forced dynamic:
- * with `force-dynamic` every visitor triggered a fresh set of seven API calls.
- * A short window keeps admin edits visible within a minute at a fraction of the
- * request volume.
- */
 export const revalidate = 60
 
 export default async function Home() {
-  // All fetches independent — one failure never blanks the whole poster.
-  // request() never throws (network errors become failed ApiResults),
-  // so Promise.all is safe here without allSettled.
   const [projectsRes, articlesRes, profileRes, aboutRes, skillsRes, experiencesRes] =
     await Promise.all([
       listProjects({ revalidate: 60 }),
@@ -54,7 +45,6 @@ export default async function Home() {
 
   const apiOnline = !projectsOffline && !articlesOffline
 
-  // Fall back to site.ts when API unavailable or not yet seeded
   const tagline = profileData?.tagline ?? site.tagline
   const stack = profileData?.stack.length ? profileData.stack : [...site.stack]
   const aboutParagraphs = aboutData?.length ? aboutData.map((a) => a.content) : null

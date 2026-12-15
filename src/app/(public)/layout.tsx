@@ -6,16 +6,6 @@ import { BackToTop } from "@/components/ui/BackToTop"
 import { ScrollProgress } from "@/components/ui/ScrollProgress"
 import { listSocials } from "@/lib/api"
 
-/**
- * Chrome for every public page.
- *
- * Header, Footer, BackToTop and the Toaster were previously assembled by hand
- * in five pages, and three of them rendered their own <Toaster>, so a toast
- * raised on one route behaved differently from another.
- *
- * Socials are fetched here so the footer is consistent across routes; a failure
- * falls back to the static list in site.ts rather than dropping the links.
- */
 export default async function PublicLayout({
   children,
 }: {

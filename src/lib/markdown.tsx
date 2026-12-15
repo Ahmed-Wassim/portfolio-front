@@ -5,10 +5,6 @@ import type { Components } from "react-markdown"
 import { CopyButton } from "@/components/ui/CopyButton"
 import { uploadUrl } from "@/lib/api"
 
-// Default schema plus `loading` so inline article images can lazy load.
-// Relative src values ("/uploads/x.png") already survive the default schema:
-// hast-util-sanitize treats a value with no colon before the first "/" as having
-// no protocol, so it is allowed.
 const sanitizeSchema = {
   ...defaultSchema,
   attributes: {
@@ -17,8 +13,6 @@ const sanitizeSchema = {
   },
 }
 
-// Shared by the public article page and the admin live preview, so the preview
-// matches what readers get.
 const components: Components = {
   a({ href, children, ...rest }) {
     const isExternal = href && /^https?:\/\//i.test(href)
@@ -35,15 +29,10 @@ const components: Components = {
   },
 
   pre({ children, ...rest }) {
-    // Extract text from nested code element for the copy button
     let codeText = ""
-    try {
-      const child = children as React.ReactElement<{ children?: unknown }>
-      if (child?.props?.children != null) {
-        codeText = String(child.props.children)
-      }
-    } catch {
-      // ignore
+    const child = children as React.ReactElement<{ children?: unknown }> | null
+    if (child?.props?.children != null) {
+      codeText = String(child.props.children)
     }
     return (
       <div className="relative group">
@@ -64,8 +53,6 @@ const components: Components = {
   },
 
   img({ src, alt, ...rest }) {
-    // Article markdown stores relative paths so content survives a change of API
-    // host. Resolve them against the API base for display.
     const resolved = typeof src === "string" ? uploadUrl(src) : null
     return (
       // eslint-disable-next-line @next/next/no-img-element

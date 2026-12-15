@@ -66,8 +66,6 @@ export function ArticleForm({ article }: ArticleFormProps) {
     listKeys: [ADMIN_ARTICLES_KEY, DASHBOARD_KEY],
     redirectTo: "/admin/articles",
     labels: { create: "Article created.", update: "Article updated." },
-    // A slug collision is shown on the field rather than as a toast, so the
-    // user can see which field to change.
     onError: (result) => {
       if (result.status !== 409 && result.error !== "slug already exists") return
       setSlugError("This slug is already taken.")
@@ -77,8 +75,6 @@ export function ArticleForm({ article }: ArticleFormProps) {
 
   const { control, register, setValue, formState } = form
 
-  // The editor is a controlled component, so content is tracked via useWatch
-  // rather than registered on an input element.
   const content = useWatch({ control, name: "content" })
 
   const { errors, isSubmitting, isDirty } = formState
@@ -86,8 +82,6 @@ export function ArticleForm({ article }: ArticleFormProps) {
   useKeyboardSubmit(formRef)
 
   return (
-    // The editor gets the full form width (so split view has room); the metadata
-    // fields stay in a narrower column so inputs and the cover don't stretch.
     <FormShell
       onSubmit={submit}
       isSubmitting={isSubmitting}
@@ -106,8 +100,6 @@ export function ArticleForm({ article }: ArticleFormProps) {
           label="TITLE"
           disabled={isSubmitting}
           error={errors.title?.message}
-          // Derive the slug from the title while creating, but leave an
-          // existing article's slug alone once it has been published.
           {...register("title", {
             onChange: (e: { target: { value: string } }) => {
               setSlugError(null)

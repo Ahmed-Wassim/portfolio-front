@@ -5,8 +5,6 @@ import { ArticleList } from "@/components/public/ArticleList"
 import { site } from "@/config/site"
 import type { Article } from "@/types/api"
 
-// Server-rendered so the list is in the HTML for search engines and no-JS
-// visitors; only the tag filter is interactive.
 export const revalidate = 60
 
 export async function generateMetadata() {

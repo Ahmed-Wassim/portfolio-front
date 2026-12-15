@@ -22,8 +22,6 @@ export default function AdminTagsPage() {
     swrFetcher,
     { shouldRetryOnError: false },
   )
-  // Global mutate so sibling collections can be revalidated by key; the bound
-  // mutate above is typed to Tag[] only.
   const { mutate } = useSWRConfig()
   const [editingId, setEditingId] = useState<number | null>(null)
   const [draft, setDraft] = useState("")
@@ -34,11 +32,6 @@ export default function AdminTagsPage() {
     setDraft(tag.name)
   }
 
-  /**
-   * Content lists embed tag names rather than tag ids, so a rename or delete
-   * has to revalidate them too. Without this the admin kept showing the old
-   * name until a manual refresh.
-   */
   async function revalidateTags() {
     await mutate(ADMIN_TAGS_KEY)
     await Promise.all(

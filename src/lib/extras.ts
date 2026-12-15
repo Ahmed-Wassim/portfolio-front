@@ -1,7 +1,3 @@
-/**
- * Endpoints that don't fit the entity registry: auth, bulk image upload, and
- * the CV file URLs. Kept separate so `resources.ts` stays purely declarative.
- */
 
 import { asString } from "@/lib/coerce"
 import { setToken } from "@/lib/auth"
@@ -31,11 +27,6 @@ export async function createContact(input: ContactInput) {
   return ok(normalizeMessage(res.data.message), res.status)
 }
 
-/**
- * Upload one or more images and get back their public paths
- * (e.g. ["/uploads/abc.png"]). The paths are relative on purpose so they can be
- * embedded in article markdown without hardcoding the API host.
- */
 export async function uploadImages(files: File[]) {
   const data = new FormData()
   for (const file of files) {
@@ -69,12 +60,6 @@ export function cvDownloadUrl(): string {
   return `${apiBase()}/api/cv`
 }
 
-/**
- * The stored PDF lives on the public /uploads static route, which serves it with
- * no Content-Disposition — so a browser renders it inline rather than
- * downloading it. GET /api/cv cannot be used for a preview because it forces an
- * attachment.
- */
 export function cvPreviewUrl(fileName?: string | null): string | null {
   return fileName ? `${apiBase()}/uploads/${fileName}` : null
 }

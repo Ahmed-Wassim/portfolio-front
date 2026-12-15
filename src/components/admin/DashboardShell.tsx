@@ -11,8 +11,6 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-dvh bg-[var(--bg)]">
       <Sidebar unreadCount={unreadCount} />
 
-      {/* id="main" is the target of the skip-to-content link in the root
-          layout. Without it that link is dead on every admin page. */}
       <main id="main" className="flex-1 min-w-0 overflow-x-hidden overflow-y-auto relative">
         {children}
       </main>

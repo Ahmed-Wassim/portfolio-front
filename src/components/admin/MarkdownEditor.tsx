@@ -13,10 +13,8 @@ type Tool =
   | { kind: "insert"; snippet: string; label: string; title?: string }
   | { kind: "image"; label: string; title?: string }
 
-// "\0" marks where the caret should land inside an inserted block.
 const CARET = "\0"
 
-// Nested so the toolbar can render separators between groups.
 const TOOL_GROUPS: Tool[][] = [
   [
     { kind: "prefix", prefix: "# ", label: "H1" },
@@ -76,8 +74,6 @@ export function MarkdownEditor({
   const words = value.trim() ? value.trim().split(/\s+/).length : 0
   const images = (value.match(/!\[[^\]]*\]\(/g) ?? []).length
 
-  // The textarea is controlled, so the caret has to be reapplied after React
-  // has committed the new value to the DOM.
   function replace(next: string, caret: number) {
     onChange(next)
     requestAnimationFrame(() => {
@@ -86,11 +82,6 @@ export function MarkdownEditor({
     })
   }
 
-  /**
-   * Splices a block-level snippet in at the caret, surrounded by blank lines.
-   * Markdown only renders a block as its own block when it sits on its own line
-   * between blank lines — otherwise it becomes inline content of the paragraph.
-   */
   function insertBlock(current: string, caret: number, snippet: string) {
     const before = current.slice(0, caret)
     const after = current.slice(caret)
@@ -134,8 +125,6 @@ export function MarkdownEditor({
       return
     }
 
-    // Prefix every line the selection touches. lineStart is always a line
-    // boundary, so the prefix can never glue onto the previous line.
     const lineStart = value.lastIndexOf("\n", start - 1) + 1
     const found = value.indexOf("\n", end)
     const lineEnd = found === -1 ? value.length : found
@@ -164,9 +153,6 @@ export function MarkdownEditor({
       return
     }
 
-    // Read the live DOM value, not the `value` captured when this handler was
-    // created: the upload was awaited, so the user may have kept typing.
-    // Selection offsets survive the blur caused by clicking the toolbar.
     const el = textareaRef.current
     const current = el?.value ?? value
     const snippet = result.data.map((path) => `![image](${path})`).join("\n\n")
@@ -178,7 +164,6 @@ export function MarkdownEditor({
 
   return (
     <div>
-      {/* Header: label, live stats, view switch */}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
         <label htmlFor={id} className="font-mono text-xs font-bold tracking-widest">
           {label}
@@ -216,8 +201,6 @@ export function MarkdownEditor({
         </div>
       </div>
 
-      {/* One bordered shell: the toolbar, editor and preview share it so there is
-          a single divider between panes instead of stacked double borders. */}
       <div className="border-2 border-brutal bg-[var(--bg)]">
         <div className="flex flex-wrap items-center gap-x-1 gap-y-2 border-b-2 border-b-[var(--ink)] bg-[var(--panel)] p-2">
           {TOOL_GROUPS.map((group, i) => (
@@ -262,8 +245,6 @@ export function MarkdownEditor({
               className={cn(
                 "w-full min-h-[30rem] bg-[var(--bg)] px-5 py-4",
                 "font-mono text-[15px] leading-relaxed outline-none resize-y disabled:opacity-50",
-                // Drawn inside the pane: an outside offset would add a second
-                // line along the top edge, right against the toolbar.
                 "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--main)]",
                 view === "split" && "lg:border-r-2 lg:border-r-[var(--ink)]",
               )}

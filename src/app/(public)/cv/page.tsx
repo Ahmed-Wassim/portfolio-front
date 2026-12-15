@@ -22,7 +22,6 @@ export default function CVPage() {
         return res.blob()
       })
       .then((blob) => {
-        // Force inline display — override the server's Content-Disposition: attachment
         const inlineBlob = new Blob([blob], { type: "application/pdf" })
         objectUrl = URL.createObjectURL(inlineBlob)
         setBlobUrl(objectUrl)
@@ -38,7 +37,6 @@ export default function CVPage() {
   return (
     <>
       <main id="main" className="mx-auto max-w-5xl px-4 sm:px-6 py-10">
-        {/* Top bar */}
         <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
           <Link
             href="/"
@@ -63,19 +61,16 @@ export default function CVPage() {
           <h1 className="font-mono font-black text-2xl tracking-tight">CURRICULUM VITAE</h1>
         </div>
 
-        {/* Viewer */}
         <div
           className="border-brutal shadow-brutal-lg bg-[var(--panel)] overflow-hidden relative"
           style={{ minHeight: "82vh" }}
         >
-          {/* Loading */}
           {state === "loading" && (
             <div className="absolute inset-0 z-10">
               <PageLoader variant="inline" />
             </div>
           )}
 
-          {/* Failed */}
           {state === "failed" && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[var(--panel)] z-10 p-8">
               <p className="font-mono text-sm font-bold text-[var(--danger)]">CV NOT AVAILABLE</p>
@@ -88,7 +83,6 @@ export default function CVPage() {
             </div>
           )}
 
-          {/* Inline PDF viewer via blob URL */}
           {state === "ready" && blobUrl && (
             <iframe
               src={`${blobUrl}#toolbar=1&navpanes=0&view=FitH`}

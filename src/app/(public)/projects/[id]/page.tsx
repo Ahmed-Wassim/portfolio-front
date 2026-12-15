@@ -50,12 +50,10 @@ export default async function ProjectPage({ params }: Props) {
           BACK
         </Link>
 
-        {/* Image */}
         <div className="border-brutal shadow-brutal-lg mb-8 overflow-hidden">
           <ProjectImage image={imgSrc} title={project.title} seed={project.id} />
         </div>
 
-        {/* Meta */}
         <div className="mb-4 flex flex-wrap items-center gap-3">
           {project.featured && (
             <span className="border-brutal px-2 py-0.5 font-mono text-xs font-bold tracking-widest text-[var(--small)]">
@@ -75,7 +73,6 @@ export default async function ProjectPage({ params }: Props) {
           <TagList tags={project.tags} className="mb-8" />
         )}
 
-        {/* Links */}
         <div className="flex flex-wrap gap-4">
           {project.link && (
             <a

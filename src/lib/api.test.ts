@@ -27,11 +27,6 @@ import {
   normalizeSkillCategory,
 } from "@/lib/normalize"
 
-/**
- * GORM emits PascalCase keys and nests tag associations as objects. These tests
- * pin that contract at the boundary, since every component depends on the shape
- * being normalized correctly.
- */
 
 describe("normalizeProject", () => {
   it("converts GORM PascalCase to snake_case", () => {
@@ -146,13 +141,6 @@ describe("normalizeSkillCategory", () => {
 })
 
 describe("resolveRoute", () => {
-  /**
-   * Regression: the list/item decision used to be a trailing-segment test
-   * (/\/[^/]+$/). Every collection base already contains segments, so
-   * "/api/admin/articles" matched it and was unwrapped as a single record —
-   * handing admin list pages an object where they expected an array, which
-   * surfaced as "filtered.map is not a function".
-   */
   it("treats a bare collection path as a list", () => {
     for (const key of [
       ADMIN_ARTICLES_KEY,
@@ -182,9 +170,6 @@ describe("resolveRoute", () => {
   })
 
   it("treats singleton endpoints as a single record at their base path", () => {
-    // GET /api/admin/profile answers { profile: {...} }, not a list. Classified
-    // as a collection it unwrapped to [] — truthy, so a `if (profile)` guard
-    // let an empty array through and crashed the page on `stack.map`.
     for (const key of [ADMIN_PROFILE_KEY, ADMIN_CV_KEY]) {
       const route = resolveRoute(key)
       expect(route!.isItem, key).toBe(true)

@@ -2,22 +2,14 @@ import Link from "next/link"
 import { Pencil, Trash2 } from "lucide-react"
 
 interface RowActionsProps {
-  /** Omit to render the edit control as a button instead of a link. */
   editHref?: string
   onEdit?: () => void
   onDelete: () => void
-  /** Disables only the delete button while that row's request is in flight. */
   deleting?: boolean
-  /** Accessible names, since the icons alone carry no label. */
   editLabel?: string
   deleteLabel?: string
 }
 
-/**
- * The edit/delete control pair on a resource row. The button styling was
- * repeated verbatim across every admin list, which is why some rows drifted to
- * a different icon size or shadow.
- */
 export function RowActions({
   editHref,
   onEdit,

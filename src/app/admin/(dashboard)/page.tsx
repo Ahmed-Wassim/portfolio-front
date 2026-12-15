@@ -191,7 +191,6 @@ export default function AdminDashboardPage() {
         </div>
       )}
 
-      {/* Quick actions */}
       <div className="flex flex-wrap gap-3">
         <Link
           href="/admin/projects/new"
@@ -223,10 +222,8 @@ export default function AdminDashboardPage() {
         </Link>
       </div>
 
-      {/* Main 2-column workspace */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] items-start">
         <div className="space-y-6">
-          {/* Recent Messages */}
           <section className="border-brutal bg-[var(--panel)]">
             <div className="flex items-center justify-between border-b-2 border-[var(--ink)] px-4 py-3 bg-[var(--bg)]">
               <h2 className="font-mono text-xs font-bold tracking-widest">RECENT MESSAGES</h2>
@@ -286,7 +283,6 @@ export default function AdminDashboardPage() {
             )}
           </section>
 
-          {/* Recent Logs & Drafts */}
           <section className="border-brutal bg-[var(--panel)]">
             <div className="flex items-center justify-between border-b-2 border-[var(--ink)] px-4 py-3 bg-[var(--bg)]">
               <h2 className="font-mono text-xs font-bold tracking-widest">RECENT LOGS &amp; DRAFTS</h2>
@@ -349,7 +345,6 @@ export default function AdminDashboardPage() {
           </section>
         </div>
 
-        {/* Right column: CV + Portfolio Completeness */}
         <div className="space-y-6">
           <CVCard />
 

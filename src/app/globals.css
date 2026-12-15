@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-/* ── Design tokens ─────────────────────────────────── */
-
 :root {
   --bg: #F7F5ED;
   --ink: #111111;
@@ -14,11 +12,6 @@
   --danger: #DC2626;
   --success: #16A34A;
   --ghost: color-mix(in srgb, #111111 8%, transparent);
-
-  /* Tailwind v4 colour aliases point at the variables above rather than
-     repeating the hex values. Previously both blocks held literal hex, so
-     editing a token in :root silently left every `bg-*`/`text-*` utility on
-     the old value. */
   --color-bg: var(--bg);
   --color-ink: var(--ink);
   --color-panel: var(--panel);
@@ -43,8 +36,6 @@
   --danger: #F87171;
   --success: #4ADE80;
   --ghost: color-mix(in srgb, #F7F5ED 12%, transparent);
-  /* --main stays #FFF500: it is the one accent that keeps its dark-on-yellow
-     contrast in both themes, so it is not redeclared above. */
 }
 
 @theme inline {
@@ -61,11 +52,6 @@
 html {
   background-color: var(--bg);
   color: var(--ink);
-  /* Reserve the scrollbar gutter permanently. Without this, the gutter is
-     added and removed as the page grows and shrinks, so the whole layout
-     shifts sideways by the scrollbar width whenever it appears — and on
-     browsers with auto-hiding scrollbars the bar itself fades in on
-     interaction. `stable` keeps the space allocated either way. */
   scrollbar-gutter: stable;
 }
 
@@ -79,9 +65,6 @@ body {
   transition: background-color 150ms ease, color 150ms ease;
 }
 
-/* ── Brutal utilities ─────────────────────────────── */
-
-/* Smooth theme transitions on key surfaces */
 header, footer, aside, nav,
 .border-brutal,
 .btn-brutal,
@@ -117,7 +100,6 @@ header, footer, aside, nav,
   }
 }
 
-/* Buttons */
 .btn-brutal {
   display: inline-flex;
   align-items: center;
@@ -152,11 +134,9 @@ header, footer, aside, nav,
 
 .btn-brutal-main {
   background-color: var(--main);
-  /* --main is always yellow (#FFF500) — always needs dark text for contrast */
   color: #111111;
 }
 
-/* Yellow surfaces always get dark borders regardless of theme */
 [data-theme="dark"] .btn-brutal-main {
   border-color: #111111;
   box-shadow: 4px 4px 0 #111111;
@@ -166,7 +146,6 @@ header, footer, aside, nav,
   box-shadow: 0 0 0 #111111;
 }
 
-/* Backgrounds */
 .bg-dots {
   background-image: radial-gradient(var(--ghost) 1px, transparent 1px);
   background-size: 24px 24px;
@@ -179,7 +158,6 @@ header, footer, aside, nav,
   background-size: 48px 48px;
 }
 
-/* Links */
 .flash-blue {
   transition: color 80ms;
 }
@@ -188,13 +166,11 @@ header, footer, aside, nav,
   color: var(--secondary);
 }
 
-/* Focus */
 .focus-brutal:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
-/* ── Status LED blink ─────────────────────────────── */
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.2; }
@@ -204,7 +180,6 @@ header, footer, aside, nav,
   animation: blink 1s step-start infinite;
 }
 
-/* ── Hero entrance & timeline node pulse ──────────── */
 @keyframes hero-enter {
   from {
     opacity: 0;
@@ -233,15 +208,10 @@ header, footer, aside, nav,
   animation: node-pulse 2.2s ease-in-out infinite;
 }
 
-/* ── Section anchor offset (clears sticky header) ───
-   Matches the header's measured height (~64.7px). Landing exactly on it means
-   the previous section's bottom border sits directly beneath the header's own
-   border instead of peeking out as a second line. 5rem left a 15px band. */
 .section-anchor {
   scroll-margin-top: 4.05rem;
 }
 
-/* ── Reveal animation ─────────────────────────────── */
 .reveal {
   opacity: 0;
   transform: translateY(16px);
@@ -253,10 +223,6 @@ header, footer, aside, nav,
   transform: translateY(0);
 }
 
-/* ── Reduced motion ─────────────────────────────────
-   Single block, declared after .reveal so it can override it. It used to be
-   duplicated verbatim, which meant the .reveal override only applied by
-   accident of source order. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -283,7 +249,6 @@ header, footer, aside, nav,
   }
 }
 
-/* ── Markdown prose (articles) ───────────────────── */
 .prose-brutal {
   font-family: var(--font-sans-face, system-ui, sans-serif);
   font-size: 1rem;
@@ -391,7 +356,6 @@ header, footer, aside, nav,
   border: 2px solid var(--ink);
 }
 
-/* ── PageLoader animation ─────────────────────────── */
 @keyframes loader-bar {
   0%, 100% { transform: scaleY(0.35); opacity: 0.35; }
   50%       { transform: scaleY(1);   opacity: 1;    }
@@ -405,29 +369,14 @@ header, footer, aside, nav,
   }
 }
 
-/* ── Hidden scrollbars ────────────────────────────
-   For containers that are intentionally swipe-scrollable but should never draw
-   a scrollbar track.
-
-   Note that `overflow-x: auto` forces `overflow-y` to compute to `auto` too,
-   so such a container can grow scrollbars on BOTH axes. The header nav is the
-   case that bit: its content sits flush against the right edge, so in a browser
-   that draws classic scrollbars (Brave disables Chromium's overlay scrollbars
-   on Windows) a vertical track appeared beside the theme toggle and a
-   horizontal one under the row. Chrome hides these behind overlay scrollbars,
-   which is why it only reproduced outside Chrome. */
 .scrollbar-none {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* legacy Edge */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .scrollbar-none::-webkit-scrollbar {
-  display: none; /* Chromium / Brave */
+  display: none;
 }
-
-/* ── Form controls ────────────────────────────────
-   The shared input/label/error class strings previously appeared ~30 times
-   across the admin forms and the public contact form. */
 
 .input-brutal {
   width: 100%;
@@ -464,7 +413,6 @@ header, footer, aside, nav,
   margin-top: 0.25rem;
 }
 
-/* ── Custom brutal cursor ───────────────────────── */
 @media (pointer: fine) {
   body {
     cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><rect width='14' height='14' x='3' y='3' fill='%23111111' stroke='%23FFFDF5' stroke-width='1'/></svg>") 10 10, auto;
@@ -479,7 +427,6 @@ header, footer, aside, nav,
   }
 }
 
-/* ── Marquee ───────────────────────────────────── */
 .marquee {
   overflow: hidden;
 }

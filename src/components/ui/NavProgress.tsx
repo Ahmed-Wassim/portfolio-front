@@ -15,15 +15,12 @@ export function NavProgress() {
     if (pathname === prevPath.current) return
     prevPath.current = pathname
 
-    // Clear any running animation
     if (timerRef.current) clearTimeout(timerRef.current)
     if (frameRef.current) clearInterval(frameRef.current)
 
-    // Start: show bar at 0, animate to ~85% quickly
     setWidth(0)
     setActive(true)
 
-    // Ramp to 85% in ~300ms via small increments
     let w = 0
     frameRef.current = setInterval(() => {
       w = Math.min(w + (85 - w) * 0.18 + 1, 85)
@@ -33,7 +30,6 @@ export function NavProgress() {
       }
     }, 16)
 
-    // Complete: jump to 100, then fade out
     timerRef.current = setTimeout(() => {
       if (frameRef.current) clearInterval(frameRef.current)
       setWidth(100)

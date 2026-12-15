@@ -1,9 +1,3 @@
-/**
- * GORM payload → domain type.
- *
- * One normalizer per resource, used by both the SWR fetcher and the explicit
- * request functions so a record can never be shaped two different ways.
- */
 
 import { asBool, asNumber, asRecord, asString, asTagNames, pick } from "@/lib/coerce"
 import type {

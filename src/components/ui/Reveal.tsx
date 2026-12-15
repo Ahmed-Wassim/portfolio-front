@@ -16,8 +16,6 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
     const el = ref.current
     if (!el) return
 
-    // If reduced motion is on, the CSS already makes .reveal instantly visible —
-    // but we still need to add the class so the element isn't stuck at opacity 0.
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches

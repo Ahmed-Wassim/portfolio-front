@@ -2,9 +2,7 @@ import { cn } from "@/lib/utils"
 
 interface PlaceholderBlockProps {
   className?: string
-  /** Aspect ratio class e.g. "aspect-video" or "aspect-square" */
   aspect?: string
-  /** Deterministic seed so imageless project cards render distinct geometric motifs. */
   seed?: string | number
 }
 
@@ -40,10 +38,8 @@ export function PlaceholderBlock({
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="xMidYMid slice"
       >
-        {/* Background */}
         <rect width="400" height="225" fill="var(--panel)" />
 
-        {/* Grid lines */}
         <line x1="0" y1="75" x2="400" y2="75" stroke="var(--ghost, #11111114)" strokeWidth="1" />
         <line x1="0" y1="150" x2="400" y2="150" stroke="var(--ghost, #11111114)" strokeWidth="1" />
         <line x1="133" y1="0" x2="133" y2="225" stroke="var(--ghost, #11111114)" strokeWidth="1" />
@@ -63,7 +59,6 @@ export function PlaceholderBlock({
 
         {variant === 1 && (
           <>
-            {/* Pipeline nodes & connectors */}
             <line x1="100" y1="112" x2="164" y2="112" stroke="var(--ink)" strokeWidth="2" />
             <line x1="236" y1="112" x2="300" y2="112" stroke="var(--ink)" strokeWidth="2" />
             <rect x="44" y="84" width="56" height="56" fill="var(--panel)" stroke="var(--ink)" strokeWidth="2" />
@@ -79,7 +74,6 @@ export function PlaceholderBlock({
 
         {variant === 2 && (
           <>
-            {/* Sharded block matrix */}
             <rect x="64" y="42" width="108" height="64" fill="var(--main)" stroke="var(--ink)" strokeWidth="2" />
             <rect x="192" y="42" width="64" height="64" fill="none" stroke="var(--ink)" strokeWidth="2" />
             <rect x="276" y="42" width="60" height="140" fill="var(--secondary)" stroke="var(--ink)" strokeWidth="2" />
@@ -92,7 +86,6 @@ export function PlaceholderBlock({
 
         {variant === 3 && (
           <>
-            {/* Layered stack frames */}
             <rect x="88" y="54" width="236" height="124" fill="none" stroke="var(--ink)" strokeWidth="2" />
             <rect x="76" y="42" width="236" height="124" fill="var(--panel)" stroke="var(--ink)" strokeWidth="2" />
             <rect x="76" y="42" width="236" height="24" fill="var(--main)" stroke="var(--ink)" strokeWidth="2" />
@@ -105,7 +98,6 @@ export function PlaceholderBlock({
           </>
         )}
 
-        {/* Bottom border accent */}
         <rect x="0" y="221" width="400" height="4" fill="var(--ink)" />
       </svg>
     </div>

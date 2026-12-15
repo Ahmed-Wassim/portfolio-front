@@ -11,11 +11,6 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-/**
- * Static platform → icon map for socials.
- * Matches against the `icon` field first, then falls back to `platform`.
- * lucide-react ships no brand icons, so generic icons are used.
- */
 export function getSocialIcon(platform?: string | null, icon?: string | null): LucideIcon {
   const keys = [icon, platform]
     .filter((s): s is string => !!s)

@@ -1,10 +1,3 @@
-/**
- * The single HTTP entry point.
- *
- * `request` never throws and never rejects on a non-2xx: it resolves to an
- * ApiResult so callers can branch on `.ok` without try/catch. Server components
- * rely on that — an offline API must degrade one section, not blank the page.
- */
 
 import type { ApiResult } from "@/types/api"
 import { getToken, handleUnauthorized } from "@/lib/auth"
@@ -18,10 +11,6 @@ export type RequestOptions = {
   auth?: boolean
   headers?: HeadersInit
   json?: unknown
-  /**
-   * Seconds of CDN/route cache. Server Components set this so public reads are
-   * cached; client fetches always pass `no-store` to stay live.
-   */
   revalidate?: number
 }
 
@@ -38,12 +27,6 @@ function fetchBase() {
   return apiBase()
 }
 
-/**
- * Resolves a stored filename to a displayable URL.
- *
- * Content stores paths relative on purpose (e.g. "/uploads/a.png") so a
- * database move or a change of API host does not invalidate existing markdown.
- */
 export function uploadUrl(filename?: string | null): string | null {
   if (!filename) return null
   if (/^https?:\/\//i.test(filename)) return filename
@@ -77,7 +60,6 @@ export async function request<T>(
     headers,
   }
 
-  // Next rejects `cache` and `next.revalidate` set together, so only one is used.
   if (revalidate !== undefined) init.next = { revalidate }
 
   if (options.json !== undefined) {
@@ -96,8 +78,6 @@ export async function request<T>(
   try {
     res = await fetch(`${fetchBase()}${path}`, init)
   } catch {
-    // Network failure or aborted server render — treat as "not found" rather
-    // than throwing, so one dead endpoint cannot take down a whole page.
     return fail("not found", 0)
   }
 
@@ -123,12 +103,10 @@ export async function request<T>(
   return ok(payload as T, res.status)
 }
 
-/** Reads one item out of its envelope, e.g. `{ project: {...} }` → the project. */
 export function unwrapOne<T>(payload: unknown, envelope: string): T {
   return asRecord(payload)[envelope] as T
 }
 
-/** Reads a collection out of its envelope, defaulting to an empty list. */
 export function unwrapList<T>(payload: unknown, envelope: string): T[] {
   const list = asRecord(payload)[envelope]
   return Array.isArray(list) ? (list as T[]) : []

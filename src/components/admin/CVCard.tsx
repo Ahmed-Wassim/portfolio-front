@@ -11,16 +11,9 @@ import { formatLogDate } from "@/lib/utils"
 import type { CV } from "@/types/api"
 
 interface CVCardProps {
-  /** "panel" shows an inline preview (dashboard); "page" adds the uploader. */
   variant?: "panel" | "page"
 }
 
-/**
- * The single implementation of "what is the current CV, and how do I get it".
- *
- * Previously CVPanel (on the dashboard) and the /admin/cv page were separate
- * implementations, and the panel pointed users at the page for uploading.
- */
 export function CVCard({ variant = "panel" }: CVCardProps) {
   const { data: cv, isLoading, mutate } = useSWR<CV>(ADMIN_CV_KEY, swrFetcher, {
     shouldRetryOnError: false,
@@ -52,7 +45,6 @@ export function CVCard({ variant = "panel" }: CVCardProps) {
       toast.success("CV uploaded successfully.")
       await mutate()
       setFile(null)
-      // Clear the native input so re-picking the same file fires onChange.
       if (inputRef.current) inputRef.current.value = ""
     } else {
       toast.error(result.error || "Upload failed.")
@@ -143,8 +135,6 @@ export function CVCard({ variant = "panel" }: CVCardProps) {
           </div>
         </div>
 
-        {/* Chrome refuses to render cross-origin PDFs in an iframe, so the OPEN
-            button above is the reliable path there. */}
         {preview && variant === "panel" && showPreview && (
           <iframe
             id="cv-preview"

@@ -1,5 +1,4 @@
 interface PageLoaderProps {
-  /** "full" = fixed overlay (initial page load), "inline" = fills parent container */
   variant?: "full" | "inline"
 }
 

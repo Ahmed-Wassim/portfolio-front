@@ -7,7 +7,6 @@ import { site } from "@/config/site"
 import { cn } from "@/lib/utils"
 import { Sun, Moon, Menu, X } from "lucide-react"
 
-// Extract anchor IDs from nav hrefs like "#about" → "about"
 const sectionIds = site.nav
   .map((item) => item.href.replace("#", ""))
   .filter(Boolean)
@@ -28,10 +27,6 @@ export function Header() {
 
   useEffect(() => {
     const observers: IntersectionObserver[] = []
-    // Track which nav sections are on screen so the highlight can be cleared
-    // again. Setting it only on entry left the last matched section stuck as
-    // active — scrolling to #hire (which is not in the nav) still highlighted
-    // /SKILLS.
     const visible = new Set<string>()
 
     sectionIds.forEach((id) => {
@@ -43,8 +38,6 @@ export function Header() {
           if (entry.isIntersecting) visible.add(id)
           else visible.delete(id)
 
-          // Prefer the first section in document order among those visible,
-          // so a tall section can't hand the highlight to a later sibling.
           const first = sectionIds.find((s) => visible.has(s))
           setActiveSection(first ?? "")
         },
@@ -73,7 +66,6 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b-2 border-[var(--ink)] bg-[var(--panel)]">
       <div className="mx-auto flex max-w-7xl items-center gap-2 sm:gap-4 px-4 py-3 sm:px-6">
 
-        {/* Window-bar title + traffic-light dots */}
         <div className="flex items-center gap-3 min-w-0">
           <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
             <span className="w-3 h-3 rounded-full bg-[var(--danger)] border border-[var(--ink)]" />
@@ -88,7 +80,6 @@ export function Header() {
           </Link>
         </div>
 
-        {/* Nav — inline on md+, drawer menu on mobile so links are never clipped */}
         <nav
           aria-label="Primary navigation"
           className="ml-auto flex items-center gap-1 sm:gap-3 shrink-0"
@@ -115,7 +106,6 @@ export function Header() {
             })}
           </div>
 
-          {/* HIRE ME */}
           <a
             href={site.hireMeHref}
             onClick={scrollToHire}
@@ -124,7 +114,6 @@ export function Header() {
             {site.hireMeLabel}
           </a>
 
-          {/* Theme toggle */}
           <button
             onClick={toggle}
             aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
@@ -137,7 +126,6 @@ export function Header() {
             )}
           </button>
 
-          {/* Mobile menu toggle */}
           <div className="md:hidden ml-1 shrink-0">
             <button
               type="button"
@@ -157,7 +145,6 @@ export function Header() {
         </nav>
       </div>
 
-      {/* Mobile navigation drawer */}
       {menuOpen && (
         <div
           id="mobile-nav"

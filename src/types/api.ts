@@ -43,7 +43,6 @@ export type Dashboard = {
   unread_messages: number
 }
 
-/** A tag row from the tags table, with how much content uses it. */
 export type Tag = {
   id: number
   name: string
@@ -177,9 +176,6 @@ export type SocialInput = {
   sort_order?: number
 }
 
-/**
- * Thrown by the SWR fetcher so `error.message` carries the API's own error text.
- */
 export class ApiError extends Error {
   status: number
 

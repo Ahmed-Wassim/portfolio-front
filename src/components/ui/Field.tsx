@@ -2,28 +2,14 @@
 
 import { useId, type ReactNode } from "react"
 
-/**
- * Form field primitives.
- *
- * The `Field` wrapper was previously declared byte-identically in ProjectForm
- * and ArticleForm and hand-inlined in four more components, with the label and
- * error class strings repeated around 25 times. The input classes below are the
- * single definition; callers override via className only when they genuinely
- * differ.
- */
 
 interface FieldProps {
   label: string
-  /** Rendered after the label, e.g. "(optional)". */
   hint?: string
   error?: string
   children: (props: { id: string; "aria-describedby"?: string }) => ReactNode
 }
 
-/**
- * Wraps a control with its label and validation message, wiring up
- * `aria-describedby` so the error is announced rather than only shown.
- */
 export function Field({ label, hint, error, children }: FieldProps) {
   const id = useId()
   const errorId = `${id}-err`
@@ -55,7 +41,6 @@ interface TextFieldProps {
   [key: string]: unknown
 }
 
-/** Standard single-line input. Spread register() props onto it. */
 export function TextField({
   label,
   hint,
@@ -119,7 +104,6 @@ interface NumberFieldProps {
   [key: string]: unknown
 }
 
-/** Sort-order style input. `register(..., { valueAsNumber: true })` is expected. */
 export function NumberField({
   label,
   hint,

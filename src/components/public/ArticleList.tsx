@@ -6,7 +6,6 @@ import { ArticleRow } from "@/components/public/ArticleRow"
 import { TagFilter, collectTags } from "@/components/public/Tags"
 import type { Article } from "@/types/api"
 
-/** Tag-filterable article list. The filter is the only interactive part. */
 export function ArticleList({ articles }: { articles: Article[] }) {
   const [tag, setTag] = useState<string | null>(null)
 

@@ -45,8 +45,6 @@ export const metadata: Metadata = {
   },
 }
 
-// Injected before first paint — sets data-theme on <html> with no flash.
-// Reads localStorage first, then prefers-color-scheme, then defaults to light.
 const themeScript = `(function(){try{var s=localStorage.getItem('portfolio.theme');if(s==='dark'||s==='light'){document.documentElement.setAttribute('data-theme',s);return;}if(window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');return;}}catch(e){}document.documentElement.setAttribute('data-theme','light');})()`
 
 export default function RootLayout({ children }: { children: ReactNode }) {

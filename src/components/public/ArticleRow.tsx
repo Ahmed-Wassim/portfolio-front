@@ -6,19 +6,10 @@ import type { Article } from "@/types/api"
 
 interface ArticleRowProps {
   article: Article
-  /** Renders tags beneath the row (used on the /articles index). */
   showTags?: boolean
-  /** Wraps in <li> so the component can be dropped into a <ul>. */
   asListItem?: boolean
 }
 
-/**
- * A single log line: date, title, reading time.
- *
- * LogsSection and ArticleList each rendered this row independently, which meant
- * a change to one (tag placement, hover colour) had to be made twice and they
- * drifted.
- */
 export function ArticleRow({
   article,
   showTags = false,

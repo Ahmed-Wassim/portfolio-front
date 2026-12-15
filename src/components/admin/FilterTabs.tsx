@@ -15,7 +15,6 @@ interface FilterTabsProps<T extends string> {
   className?: string
 }
 
-/** Shared status/category filter tabs for admin index pages. */
 export function FilterTabs<T extends string>({
   options,
   value,

@@ -9,21 +9,12 @@ import { uploadUrl } from "@/lib/api"
 const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"]
 
 interface ImagePickerProps {
-  /** Filename of the already-saved image, if any. */
   existing?: string
-  /** Newly selected file, held by the parent form. */
   file: File | null
   onChange: (file: File | null) => void
   label?: string
 }
 
-/**
- * Image chooser with preview, shared by the project and article forms.
- *
- * The preview URL is derived rather than stored, so no effect is needed to keep
- * it in sync with the selected file. The one effect only revokes the previous
- * object URL, which is external cleanup rather than state synchronisation.
- */
 export function ImagePicker({
   existing,
   file,

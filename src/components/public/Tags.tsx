@@ -3,7 +3,6 @@
 import Link from "next/link"
 import { cn } from "@/lib/utils"
 
-/** Row of tag chips. Pass `linkBase` to make them link to a filtered index. */
 export function TagList({
   tags,
   linkBase,
@@ -48,7 +47,6 @@ function filterChipClass(selected: boolean): string {
   )
 }
 
-/** Click-to-filter bar. `active` is null when no filter is applied. */
 export function TagFilter({
   tags,
   active,
@@ -88,7 +86,6 @@ export function TagFilter({
   )
 }
 
-/** Distinct tags across a list, sorted for a stable filter bar. */
 export function collectTags(items: { tags: string[] }[]): string[] {
   return [...new Set(items.flatMap((i) => i.tags))].sort()
 }

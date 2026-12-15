@@ -49,8 +49,6 @@ describe("timeAgo", () => {
   })
 
   it("covers every bucket boundary without falling through", () => {
-    // Each threshold is checked on both sides, so a gap between two branches
-    // would surface as an unexpected format here.
     for (const [days, expected] of [
       [0, "just now"],
       [1, "yesterday"],

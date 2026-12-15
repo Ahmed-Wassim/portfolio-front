@@ -54,7 +54,6 @@ export default function AdminMessagesPage() {
     if (msg.is_read) return
     setMarking(msg.id)
 
-    // Optimistic: show it as read immediately, revert if the call fails.
     mutate(
       (current: Message[] | undefined) =>
         current?.map((m) => (m.id === msg.id ? { ...m, is_read: true } : m)),

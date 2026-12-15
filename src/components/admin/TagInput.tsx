@@ -10,7 +10,6 @@ import type { Tag } from "@/types/api"
 const MAX_TAGS = 8
 const MAX_LEN = 24
 
-/** Names of every tag already in use, straight from the tags table. */
 function useExistingTags(): string[] {
   const { data: tags } = useSWR<Tag[]>(ADMIN_TAGS_KEY, swrFetcher)
   return useMemo(() => (tags ?? []).map((t) => t.name), [tags])
@@ -59,7 +58,6 @@ export function TagInput({
       add(draft)
       return
     }
-    // Backspace on an empty field removes the last chip.
     if (e.key === "Backspace" && !draft && tags.length > 0) {
       remove(tags[tags.length - 1])
     }
@@ -71,7 +69,6 @@ export function TagInput({
         {label}
       </label>
 
-      {/* Chips + input */}
       <div
         onClick={() => inputRef.current?.focus()}
         className="flex flex-wrap items-center gap-1.5 border-brutal bg-[var(--bg)] px-2 py-2 cursor-text focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--main)]"
@@ -110,7 +107,6 @@ export function TagInput({
         />
       </div>
 
-      {/* Suggestions from tags already in use */}
       {suggestions.length > 0 && !disabled && (
         <div className="flex flex-wrap gap-1 mt-1.5">
           {suggestions.map((tag) => (

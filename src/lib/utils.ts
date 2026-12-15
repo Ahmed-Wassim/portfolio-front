@@ -1,18 +1,10 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
 
-/**
- * Merge Tailwind classes safely, resolving conflicts.
- * Usage: cn("px-4", condition && "bg-main", className)
- */
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs))
 }
 
-/**
- * Format an ISO date string as YYYY.MM.DD for LOGS section display.
- * Returns empty string on invalid input rather than throwing.
- */
 export function formatLogDate(iso: string): string {
   if (!iso) return ""
   const d = new Date(iso)
@@ -23,10 +15,6 @@ export function formatLogDate(iso: string): string {
   return `${yyyy}.${mm}.${dd}`
 }
 
-/**
- * Estimate reading time from markdown/plain text content.
- * Average reading speed: 200 wpm.
- */
 export function readingTime(text: string): string {
   if (!text) return "1 min read"
   const words = text.trim().split(/\s+/).length
@@ -34,9 +22,6 @@ export function readingTime(text: string): string {
   return `${mins} min read`
 }
 
-/**
- * Format a relative timestamp — "3 hours ago", "yesterday", etc.
- */
 export function timeAgo(iso: string): string {
   if (!iso) return ""
   const diff = Date.now() - new Date(iso).getTime()

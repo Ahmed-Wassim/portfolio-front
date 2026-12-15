@@ -1,8 +1,3 @@
-/**
- * Placeholder shown while an edit page fetches the record it is editing.
- * Previously restated in five edit pages, with the row count differing between
- * them.
- */
 export function FormSkeleton() {
   return (
     <div className="p-4 sm:p-8">

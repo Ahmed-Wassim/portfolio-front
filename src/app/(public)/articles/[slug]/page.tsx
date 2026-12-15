@@ -56,7 +56,6 @@ export default async function ArticlePage({ params }: Props) {
           BACK
         </Link>
 
-        {/* Date + reading time + title */}
         <div className="mb-6">
           <div className="flex items-center gap-4 mb-2">
             <p className="font-mono text-xs text-[var(--muted)] tracking-widest">
@@ -74,7 +73,6 @@ export default async function ArticlePage({ params }: Props) {
           )}
         </div>
 
-        {/* Cover image */}
         {imgSrc && (
           <div className="border-brutal shadow-brutal mb-8 overflow-hidden aspect-video">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -86,7 +84,6 @@ export default async function ArticlePage({ params }: Props) {
           </div>
         )}
 
-        {/* Markdown content */}
         <article className="prose-brutal">
           <Markdown>{article.content}</Markdown>
         </article>
