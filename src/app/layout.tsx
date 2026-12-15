@@ -9,14 +9,14 @@ import "./globals.css"
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
-  variable: "--font-mono",
+  variable: "--font-mono-face",
   display: "swap",
 })
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
-  variable: "--font-sans",
+  variable: "--font-sans-face",
   display: "swap",
 })
 

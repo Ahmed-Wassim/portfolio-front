@@ -47,9 +47,9 @@
      contrast in both themes, so it is not redeclared above. */
 }
 
-@theme {
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+@theme inline {
+  --font-sans: var(--font-sans-face), system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
 }
 
 *,
@@ -73,8 +73,9 @@ body {
   margin: 0;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans, system-ui, sans-serif);
+  font-family: var(--font-sans-face, system-ui, sans-serif);
   min-height: 100dvh;
+  overflow-x: clip;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
@@ -107,7 +108,13 @@ header, footer, aside, nav,
 
 .outline-text {
   color: transparent;
-  -webkit-text-stroke: 2px var(--ink);
+  -webkit-text-stroke: 1.5px var(--ink);
+}
+
+@media (min-width: 640px) {
+  .outline-text {
+    -webkit-text-stroke: 2px var(--ink);
+  }
 }
 
 /* Buttons */
@@ -118,7 +125,7 @@ header, footer, aside, nav,
   border: 2px solid var(--ink);
   box-shadow: 4px 4px 0 var(--ink);
   padding: 0.5rem 1.25rem;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono-face, ui-monospace, monospace);
   font-weight: 700;
   font-size: 0.875rem;
   letter-spacing: 0.05em;
@@ -278,7 +285,7 @@ header, footer, aside, nav,
 
 /* ── Markdown prose (articles) ───────────────────── */
 .prose-brutal {
-  font-family: var(--font-sans, system-ui, sans-serif);
+  font-family: var(--font-sans-face, system-ui, sans-serif);
   font-size: 1rem;
   line-height: 1.7;
   color: var(--ink);
@@ -288,7 +295,7 @@ header, footer, aside, nav,
 .prose-brutal h2,
 .prose-brutal h3,
 .prose-brutal h4 {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono-face, ui-monospace, monospace);
   font-weight: 900;
   letter-spacing: -0.02em;
   margin: 1.5em 0 0.5em;
@@ -329,12 +336,12 @@ header, footer, aside, nav,
   padding: 1em;
   margin: 1em 0;
   overflow-x: auto;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono-face, ui-monospace, monospace);
   font-size: 0.85em;
 }
 
 .prose-brutal code {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono-face, ui-monospace, monospace);
   font-size: 0.875em;
   background: var(--panel);
   padding: 0.15em 0.35em;
@@ -366,7 +373,7 @@ header, footer, aside, nav,
 }
 
 .prose-brutal th {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono-face, ui-monospace, monospace);
   font-weight: 700;
   background: var(--panel);
   text-transform: uppercase;
@@ -427,7 +434,7 @@ header, footer, aside, nav,
   border: 2px solid var(--ink);
   background-color: var(--bg);
   padding: 0.5rem 0.75rem;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono-face, ui-monospace, monospace);
   font-size: 0.875rem;
   outline: none;
 }
@@ -443,7 +450,7 @@ header, footer, aside, nav,
 
 .label-brutal {
   display: block;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono-face, ui-monospace, monospace);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -451,7 +458,7 @@ header, footer, aside, nav,
 }
 
 .error-brutal {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono-face, ui-monospace, monospace);
   font-size: 0.75rem;
   color: var(--danger);
   margin-top: 0.25rem;
@@ -508,7 +515,7 @@ header, footer, aside, nav,
 }
 
 .marquee__item {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-mono-face, ui-monospace, monospace);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
