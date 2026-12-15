@@ -165,32 +165,34 @@ export default function AdminSkillsPage() {
                     }}
                   />
                 ) : (
-                <div className="flex items-center gap-3 px-4 py-3">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 px-4 py-3">
                   <span className="font-mono text-xs text-[var(--muted)] w-6 shrink-0">{cat.sort}</span>
-                  <span className="font-mono font-bold text-sm flex-1 min-w-0 truncate">{cat.name.toUpperCase()}</span>
-                  <span className="font-mono text-xs text-[var(--muted)]">{catSkills.length} skills</span>
-                  <button
-                    onClick={() => setExpanded(isOpen ? null : cat.id)}
-                    className="btn-brutal btn-brutal-panel focus-brutal p-1.5"
-                    aria-label={isOpen ? "Collapse" : "Expand"}
-                  >
-                    {isOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-                  </button>
-                  <button
-                    onClick={() => setEditingCatId(cat.id)}
-                    className="btn-brutal btn-brutal-panel focus-brutal p-1.5"
-                    aria-label={`Edit ${cat.name}`}
-                  >
-                    <Pencil size={13} />
-                  </button>
-                  <button
-                    onClick={() => onDeleteCategory(cat.id, cat.name)}
-                    disabled={deletingCat === cat.id}
-                    className="btn-brutal focus-brutal p-1.5 bg-[var(--danger)] text-white disabled:opacity-50"
-                    aria-label={`Delete ${cat.name}`}
-                  >
-                    <Trash2 size={13} />
-                  </button>
+                  <span className="font-mono font-bold text-sm flex-1 min-w-[8rem] truncate">{cat.name.toUpperCase()}</span>
+                  <div className="ml-auto flex items-center gap-2 shrink-0">
+                    <span className="font-mono text-xs text-[var(--muted)]">{catSkills.length} skills</span>
+                    <button
+                      onClick={() => setExpanded(isOpen ? null : cat.id)}
+                      className="btn-brutal btn-brutal-panel focus-brutal p-1.5"
+                      aria-label={isOpen ? "Collapse" : "Expand"}
+                    >
+                      {isOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                    </button>
+                    <button
+                      onClick={() => setEditingCatId(cat.id)}
+                      className="btn-brutal btn-brutal-panel focus-brutal p-1.5"
+                      aria-label={`Edit ${cat.name}`}
+                    >
+                      <Pencil size={13} />
+                    </button>
+                    <button
+                      onClick={() => onDeleteCategory(cat.id, cat.name)}
+                      disabled={deletingCat === cat.id}
+                      className="btn-brutal focus-brutal p-1.5 bg-[var(--danger)] text-white disabled:opacity-50"
+                      aria-label={`Delete ${cat.name}`}
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
                 </div>
                 )}
 

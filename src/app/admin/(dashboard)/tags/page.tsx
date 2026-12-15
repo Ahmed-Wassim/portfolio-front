@@ -99,7 +99,7 @@ export default function AdminTagsPage() {
           {(data ?? []).map((tag) => (
             <li
               key={tag.id}
-              className="flex items-center gap-3 border-b border-[var(--ghost)] py-2.5"
+              className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-3 border-b border-[var(--ghost)] py-2.5"
             >
               {editingId === tag.id ? (
                 <>
@@ -131,7 +131,7 @@ export default function AdminTagsPage() {
                 </>
               ) : (
                 <>
-                  <span className="flex-1 min-w-0">
+                  <span className="flex-1 min-w-[8.5rem]">
                     <span className="font-mono text-sm font-bold tracking-tight">
                       {tag.name}
                     </span>

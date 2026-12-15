@@ -102,7 +102,7 @@ export default function AdminProjectsPage() {
           {filtered.map((project, i) => {
             const imgSrc = uploadUrl(project.image)
             return (
-              <Row key={project.id} last={i === filtered.length - 1} className="flex items-center gap-4">
+              <Row key={project.id} last={i === filtered.length - 1} className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4">
                 <div className="hidden sm:block w-20 shrink-0">
                   {imgSrc ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -115,7 +115,7 @@ export default function AdminProjectsPage() {
                     <PlaceholderBlock aspect="aspect-video" seed={project.id} className="w-full" />
                   )}
                 </div>
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-[8.5rem]">
                   <div className="flex items-center gap-2 flex-wrap">
                     {project.featured && (
                       <span className="border border-[#111111] bg-[var(--main)] px-1.5 py-0.5 font-mono text-[10px] font-bold tracking-widest text-[#111111]">
@@ -129,7 +129,7 @@ export default function AdminProjectsPage() {
                   </p>
                   {project.tags.length > 0 && <TagList tags={project.tags} className="mt-1.5" />}
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="ml-auto flex items-center gap-2 shrink-0">
                   <Link
                     href={`/projects/${project.id}`}
                     target="_blank"

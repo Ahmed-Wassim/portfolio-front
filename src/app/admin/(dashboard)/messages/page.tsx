@@ -132,7 +132,7 @@ export default function AdminMessagesPage() {
                   (!msg.is_read ? "bg-[var(--panel)]" : "")
                 }
               >
-                <div className="flex items-center gap-3 px-4 py-3">
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 px-4 py-3">
                   <span
                     aria-hidden="true"
                     className={`w-2 h-2 rounded-full shrink-0 ${
@@ -142,7 +142,7 @@ export default function AdminMessagesPage() {
                     }`}
                   />
 
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-[8.5rem]">
                     <div className="flex items-center gap-3 flex-wrap">
                       <span
                         className={`font-mono text-sm font-bold truncate ${
@@ -170,7 +170,7 @@ export default function AdminMessagesPage() {
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="ml-auto flex items-center gap-2 shrink-0">
                     {!msg.is_read && (
                       <button
                         onClick={() => handleMarkRead(msg)}

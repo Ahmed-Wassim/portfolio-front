@@ -13,7 +13,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
       {/* id="main" is the target of the skip-to-content link in the root
           layout. Without it that link is dead on every admin page. */}
-      <main id="main" className="flex-1 overflow-auto relative">
+      <main id="main" className="flex-1 min-w-0 overflow-x-hidden overflow-y-auto relative">
         {children}
       </main>
     </div>

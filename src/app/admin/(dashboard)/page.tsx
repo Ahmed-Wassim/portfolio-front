@@ -224,7 +224,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Main 2-column workspace */}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] items-start">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] items-start">
         <div className="space-y-6">
           {/* Recent Messages */}
           <section className="border-brutal bg-[var(--panel)]">

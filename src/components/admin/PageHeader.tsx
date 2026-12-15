@@ -13,7 +13,7 @@ interface PageHeaderProps {
  */
 export function PageHeader({ kicker, title, action }: PageHeaderProps) {
   return (
-    <div className="flex items-center justify-between border-b-2 border-[var(--ink)] pb-4 mb-6 sm:mb-8">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[var(--ink)] pb-4 mb-6 sm:mb-8">
       <div>
         {kicker && (
           <p className="font-mono text-xs text-[var(--muted)] tracking-widest mb-1">

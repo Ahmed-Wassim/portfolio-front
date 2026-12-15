@@ -104,8 +104,8 @@ export default function AdminArticlesPage() {
       >
         <RowList>
           {filtered.map((article, i) => (
-            <Row key={article.id} last={i === filtered.length - 1} className="flex items-center gap-4">
-              <div className="flex-1 min-w-0">
+            <Row key={article.id} last={i === filtered.length - 1} className="flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4">
+              <div className="flex-1 min-w-[8.5rem]">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
                     className={`font-mono text-[10px] font-bold tracking-widest px-1.5 py-0.5 border border-[var(--ink)] shrink-0 ${
@@ -125,7 +125,7 @@ export default function AdminArticlesPage() {
                 </p>
                 {article.tags.length > 0 && <TagList tags={article.tags} className="mt-1.5" />}
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="ml-auto flex items-center gap-2 shrink-0">
                 {article.published && (
                   <Link
                     href={`/articles/${article.slug}`}
