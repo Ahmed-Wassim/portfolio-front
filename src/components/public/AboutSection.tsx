@@ -20,7 +20,7 @@ export function AboutSection({ paragraphs, offline, stack }: AboutSectionProps) 
       tone="grid"
       aside={offline ? <StatusPill status="offline" label={site.statusOffline} /> : undefined}
     >
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] items-start">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_21rem] items-start">
         {isEmpty ? (
           <div className="max-w-2xl space-y-3">
             {[0, 1, 2].map((i) => (

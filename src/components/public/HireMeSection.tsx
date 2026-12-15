@@ -38,7 +38,7 @@ export function HireMeSection() {
 
   return (
     <Section id="hire" title="HIRE ME" index="07" tone="dots">
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] items-start">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] items-start">
         <div className="max-w-xl">
           <div className="inline-block border-2 border-[var(--ink)] bg-[var(--main)] px-3 py-2 shadow-[4px_4px_0_#111111] mb-5 rotate-[-2deg]">
             <p className="font-mono text-xs font-black tracking-widest text-[#111111]">LET&apos;S BUILD SOMETHING SOLID</p>

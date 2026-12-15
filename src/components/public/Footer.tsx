@@ -45,7 +45,7 @@ export function Footer({ socials }: FooterProps) {
         </div>
       </div>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-5">
-        <div>
+        <div className="text-center sm:text-left">
           <p className="font-mono font-black text-sm tracking-tight">{site.windowTitle}</p>
           <span className="font-mono text-xs text-[var(--muted)] tracking-wide">
             {site.footerCredit}

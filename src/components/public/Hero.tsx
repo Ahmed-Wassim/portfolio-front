@@ -119,7 +119,7 @@ export function Hero({ apiOnline, tagline, stack, stats }: HeroProps) {
             status={apiOnline ? "online" : "offline"}
             label={apiOnline ? site.statusOnline : site.statusOffline}
           />
-          <span className="font-mono text-xs font-bold tracking-widest border-2 border-[var(--ink)] bg-[var(--panel)] px-2 py-1 shadow-[3px_3px_0_var(--ink)]">
+          <span className="inline-flex items-center font-mono text-xs font-bold tracking-widest border-2 border-[var(--ink)] bg-[var(--panel)] px-2 py-1 shadow-[3px_3px_0_var(--ink)]">
             01 / INTRO
           </span>
         </div>
@@ -130,17 +130,16 @@ export function Hero({ apiOnline, tagline, stack, stats }: HeroProps) {
           <span aria-hidden="true" className="block text-[clamp(3rem,10vw,8rem)] text-[var(--ink)]">
             {site.roleFilled}
           </span>
-          <span aria-hidden="true" className="block text-[clamp(2rem,7vw,5.5rem)] outline-text">
+          <span aria-hidden="true" className="block text-[clamp(1.5rem,7vw,5.5rem)] outline-text">
             {site.roleOutline}
           </span>
         </h1>
 
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
           <div className="hero-enter hero-enter-2">
-            <div className="relative inline-block max-w-2xl mb-10">
+            <div className="relative block sm:inline-block max-w-2xl mb-10">
               <div
-                className="border-2 border-[#111111] bg-[var(--main)] px-5 py-4"
-                style={{ boxShadow: "8px 8px 0 #111111" }}
+                className="border-2 border-[#111111] bg-[var(--main)] px-5 py-4 shadow-[6px_6px_0_#111111] sm:shadow-[8px_8px_0_#111111]"
               >
                 <p className="font-mono font-bold text-[#111111] text-[clamp(0.85rem,2vw,1.125rem)] leading-snug">
                   {tagline}
