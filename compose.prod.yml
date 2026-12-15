@@ -1,6 +1,11 @@
 services:
   portfolio-next:
-    image: portfolio-next:${IMAGE_TAG:?set IMAGE_TAG}
+    build:
+      context: .
+      network: host
+      args:
+        NEXT_PUBLIC_API_URL: https://api.ahmedwassim.com
+    image: portfolio-next:${IMAGE_TAG:-prod}
     container_name: portfolio-next
     restart: unless-stopped
     stop_grace_period: 30s
