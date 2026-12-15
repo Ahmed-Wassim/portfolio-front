@@ -4,6 +4,7 @@ import useSWR from "swr"
 import { z } from "zod"
 
 import { FormShell } from "@/components/admin/FormShell"
+import { AboutParagraphs } from "@/components/ui/AboutParagraphs"
 import { TextAreaField, TextField, NumberField } from "@/components/ui/Field"
 import { useCrudForm, useNextSort, useNextSortValue } from "@/hooks/useCrudForm"
 import {
@@ -27,7 +28,6 @@ interface AboutItemFormProps {
 }
 
 export function AboutItemForm({ item }: AboutItemFormProps) {
-  // Only needed when creating: new items append to the end of the list.
   const { data: items } = useSWR<AboutItem[]>(ADMIN_ABOUT_KEY, swrFetcher, {
     shouldRetryOnError: false,
   })
@@ -48,14 +48,33 @@ export function AboutItemForm({ item }: AboutItemFormProps) {
     labels: { create: "About item created.", update: "About item updated." },
   })
 
-  const { register, formState } = form
+  const { register, watch, formState } = form
 
   useNextSort(form, "sort", nextSort, !item)
 
   const { errors, isSubmitting } = formState
+  const content = watch("content")
 
   return (
-    <FormShell onSubmit={submit} isSubmitting={isSubmitting} submitLabel={item ? "UPDATE" : "CREATE"}>
+    <FormShell
+      onSubmit={submit}
+      isSubmitting={isSubmitting}
+      submitLabel={item ? "UPDATE" : "CREATE"}
+      previewLabel="PUBLIC /ABOUT"
+      preview={
+        content.trim() ? (
+          <AboutParagraphs
+            paragraphs={[content]}
+            animate={false}
+            className="space-y-4 border-l-4 border-[var(--main)] pl-5"
+          />
+        ) : (
+          <p className="font-mono text-xs text-[var(--muted)] tracking-widest">
+            / PREVIEW EMPTY
+          </p>
+        )
+      }
+    >
       <TextField
         label="TITLE"
         hint="(optional)"

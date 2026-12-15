@@ -1,5 +1,6 @@
 import { Section } from "@/components/ui/Section"
 import { Reveal } from "@/components/ui/Reveal"
+import { SkillGroupCard } from "@/components/public/SkillGroupCard"
 import { StatusPill } from "@/components/public/StatusPill"
 import { site } from "@/config/site"
 import type { SkillCategory } from "@/types/api"
@@ -42,25 +43,7 @@ export function SkillsSection({ categories, offline }: SkillsSectionProps) {
         <div className="grid grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
           {categories.map((group, i) => (
             <Reveal key={group.id} delay={i * 60} className="h-full">
-              <div className="h-full border-brutal bg-[var(--panel)] p-4 shadow-brutal hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg transition-all">
-                <div className="flex items-center justify-between gap-2 border-b-2 border-[var(--ink)] pb-2.5 mb-3">
-                  <p className="font-mono text-xs font-bold tracking-widest text-[var(--muted)] truncate">
-                    <span className="mr-2 text-[var(--ink)]">■</span>
-                    {group.name.toUpperCase()}
-                  </p>
-                  <span className="font-mono text-[10px] font-bold tracking-widest text-[var(--muted)] shrink-0">
-                    {String(group.skills.length).padStart(2, "0")}
-                  </span>
-                </div>
-                <ul className="space-y-1.5">
-                  {group.skills.map((skill) => (
-                    <li key={skill.id} className="font-mono text-sm font-bold flex items-baseline">
-                      <span aria-hidden="true" className="text-[var(--muted)] mr-2 text-xs">›</span>
-                      <span>{skill.name}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <SkillGroupCard group={group} />
             </Reveal>
           ))}
         </div>

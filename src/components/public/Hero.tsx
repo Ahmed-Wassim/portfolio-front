@@ -4,6 +4,7 @@ import { useRef, useState } from "react"
 import Link from "next/link"
 import { Check, Copy } from "lucide-react"
 import { site } from "@/config/site"
+import { HeroTagline } from "@/components/public/HeroTagline"
 import { StatusPill } from "@/components/public/StatusPill"
 
 export interface HeroStats {
@@ -70,7 +71,6 @@ export function Hero({ apiOnline, tagline, stack, stats }: HeroProps) {
       setCopied(true)
       setTimeout(() => setCopied(false), 1800)
     } catch {
-      // clipboard unavailable
     }
   }
 
@@ -80,7 +80,6 @@ export function Hero({ apiOnline, tagline, stack, stats }: HeroProps) {
       onPointerLeave={handlePointerLeave}
       className="relative overflow-hidden border-b-2 border-[var(--ink)] bg-dots"
     >
-      {/* Deco shapes — pointer-events:none, hidden below sm */}
       <div
         ref={decoRef}
         className="pointer-events-none select-none hidden sm:block"
@@ -100,7 +99,6 @@ export function Hero({ apiOnline, tagline, stack, stats }: HeroProps) {
         />
       </div>
 
-      {/* Ghost watermark */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 flex items-center justify-end pr-8 overflow-hidden"
@@ -124,7 +122,6 @@ export function Hero({ apiOnline, tagline, stack, stats }: HeroProps) {
           </span>
         </div>
 
-        {/* Role — mixed filled + outline */}
         <h1 className="font-mono font-black leading-none tracking-tighter mb-8 hero-enter hero-enter-1">
           <span className="sr-only">{site.roleFullText}</span>
           <span aria-hidden="true" className="block text-[clamp(3rem,10vw,8rem)] text-[var(--ink)]">
@@ -138,19 +135,9 @@ export function Hero({ apiOnline, tagline, stack, stats }: HeroProps) {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
           <div className="hero-enter hero-enter-2">
             <div className="relative block sm:inline-block max-w-2xl mb-10">
-              <div
-                className="border-2 border-[#111111] bg-[var(--main)] px-5 py-4 shadow-[6px_6px_0_#111111] sm:shadow-[8px_8px_0_#111111]"
-              >
-                <p className="font-mono font-bold text-[#111111] text-[clamp(0.85rem,2vw,1.125rem)] leading-snug">
-                  {tagline}
-                </p>
-                <p className="font-mono text-xs text-[#111111] mt-2 tracking-widest opacity-70">
-                  {stack.join(" · ")}
-                </p>
-              </div>
+              <HeroTagline tagline={tagline} stack={stack} />
             </div>
 
-            {/* CTAs — VIEW WORK scrolls to section, VIEW CV opens framed page */}
             <div className="flex flex-wrap gap-4">
               <Link href={site.ctaPrimaryHref} className="btn-brutal btn-brutal-ink focus-brutal">
                 {site.ctaPrimary}
@@ -161,7 +148,6 @@ export function Hero({ apiOnline, tagline, stack, stats }: HeroProps) {
             </div>
           </div>
 
-          {/* Desktop system spec window — balances hero without crowding mobile */}
           <div className="hidden lg:block border-brutal bg-[var(--panel)] shadow-brutal-lg hero-enter hero-enter-3">
             <div className="flex items-center justify-between border-b-2 border-[var(--ink)] px-4 py-2.5 bg-[var(--bg)]">
               <div className="flex items-center gap-2">

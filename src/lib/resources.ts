@@ -1,11 +1,3 @@
-/**
- * Resource registry.
- *
- * Every endpoint is declared once here: its path, the envelope the Go handlers
- * wrap it in, and the normalizer that shapes the row. SWR keys are derived from
- * the same declaration, so a key can never drift from the path it fetches, and
- * `swrFetcher` no longer needs to guess a normalizer from a URL string.
- */
 
 import { asNumber, asRecord, pick } from "@/lib/coerce"
 import { ok, request, unwrapList, unwrapOne } from "@/lib/http"
@@ -46,18 +38,10 @@ import type {
 } from "@/types/api"
 import type { ApiResult } from "@/types/api"
 
-/** A flat, unnormalized collection (dashboard counts, skills-by-category). */
 type BareResource<T> = {
-  /** Envelope key holding an array of rows. */
   list: string
-  /** Envelope key holding a single row. */
   item: string
   normalize: (raw: unknown) => T
-  /**
-   * True when the endpoint always returns one record, even at the collection
-   * path — e.g. `GET /api/profile` answers `{ profile: {...} }`, not a list.
-   * Without this the fetcher would unwrap it as a list and yield `[]`.
-   */
   singleton?: boolean
 }
 
@@ -70,11 +54,6 @@ function resource<T>(
   return { list, item, normalize, singleton }
 }
 
-/**
- * Read paths, keyed by the endpoint itself. `keyOf` maps a read path to the SWR
- * key that lists the same collection, which is how mutations know what to
- * revalidate.
- */
 const READS = {
   projects: resource<Project>("projects", "project", normalizeProject),
   articles: resource<Article>("articles", "article", normalizeArticle),
@@ -95,10 +74,6 @@ const READS = {
 
 export type ResourceName = keyof typeof READS
 
-// ── SWR keys ───────────────────────────────────────────────────────────────────
-//
-// One key per (path, shape). The dashboard polls DASHBOARD_KEY; admin list
-// pages use the ADMIN_* variants.
 
 export const ADMIN_PROJECTS_KEY = "/api/admin/projects"
 export const ADMIN_ARTICLES_KEY = "/api/admin/articles"
@@ -116,14 +91,8 @@ export const DASHBOARD_KEY = "/api/admin/dashboard"
 export const PUBLIC_PROJECTS_KEY = "/api/projects"
 export const PUBLIC_ARTICLES_KEY = "/api/articles"
 
-/**
- * Tag renames and deletes change the tag names embedded in content lists, so
- * those collections need revalidating too. Keeping the list here means a new
- * tagged resource only has to be added in one place.
- */
 export const TAG_DEPENDENT_KEYS = [ADMIN_ARTICLES_KEY, ADMIN_PROJECTS_KEY] as const
 
-/** Item paths used by SWR for single-record fetches. */
 export function adminProjectKey(id: number | string) {
   return `${ADMIN_PROJECTS_KEY}/${id}`
 }
@@ -144,13 +113,7 @@ export function adminSocialKey(id: number | string) {
   return `${ADMIN_SOCIALS_KEY}/${id}`
 }
 
-// ── Key → envelope + normalizer ───────────────────────────────────────────────
 
-/**
- * Every path SWR may be asked to fetch, longest first so `/admin/skill-categories`
- * is matched before `/admin/skills`. Derived from the same declarations as the
- * keys above, so a new endpoint only has to be registered once.
- */
 type Route = readonly [base: string, descriptor: BareResource<never>]
 
 const ROUTES: Route[] = ([
@@ -169,21 +132,10 @@ const ROUTES: Route[] = ([
   [ADMIN_CV_KEY, READS.cv as BareResource<never>],
 ] as Route[]).sort((a, b) => b[0].length - a[0].length)
 
-/**
- * Resolves a concrete path to its resource, and says whether the response is a
- * collection or a single record.
- *
- * The list/item decision comes from matching the path against a declared
- * collection base, NOT from counting path segments: every base already has
- * segments (`/api/admin/articles`), so a trailing-segment test classified
- * `/api/admin/articles` as a single record and handed the page an object
- * instead of a list.
- */
 export function resolveRoute(path: string): {
   descriptor: BareResource<unknown>
   isItem: boolean
 } | null {
-  // Longest base wins, so /admin/skill-categories beats /admin/skills.
   const match = ROUTES.find(
     ([base]) => path === base || path.startsWith(`${base}/`),
   )
@@ -209,17 +161,10 @@ function normalizeDashboard(payload: unknown) {
   }
 }
 
-/**
- * SWR fetcher. Authenticated keys attach the JWT; the Go handlers wrap every
- * collection in a named envelope, so the descriptor above tells us what to
- * unwrap and how to shape the result.
- */
 export async function swrFetcher<T = unknown>(key: string): Promise<T> {
   const path = key
   const res = await request<unknown>(path, { auth: isAdminKey(path) })
 
-  // ApiError carries the HTTP status, so a caller can tell a 409 slug conflict
-  // apart from a generic failure.
   if (!res.ok) throw new ApiError(res.error, res.status)
 
   if (path === DASHBOARD_KEY) return normalizeDashboard(res.data) as T
@@ -233,7 +178,6 @@ export async function swrFetcher<T = unknown>(key: string): Promise<T> {
     : unwrapList(res.data, descriptor.list).map(descriptor.normalize)) as T
 }
 
-// ── Read helpers ──────────────────────────────────────────────────────────────
 
 type FetchOptions = { revalidate?: number }
 
@@ -281,14 +225,9 @@ export const listExperiences = (o?: FetchOptions) =>
 
 export const listSocials = (o?: FetchOptions) => readList("/api/socials", READS.socials, o)
 
-// ── Mutations ─────────────────────────────────────────────────────────────────
 
 type Mutation = { method: string; body?: BodyInit | null; json?: unknown }
 
-/**
- * One mutation helper for every write. The response is normalized through the
- * same descriptor as reads, so a create returns the same shape a re-fetch would.
- */
 export async function mutateResource<T>(
   path: string,
   descriptor: BareResource<T>,
@@ -302,6 +241,21 @@ export async function mutateResource<T>(
   })
   if (!res.ok) return res
   return ok(descriptor.normalize(unwrapOne(res.data, descriptor.item)), res.status)
+}
+
+export async function mutateResourceList<T>(
+  path: string,
+  descriptor: BareResource<T>,
+  options: Mutation,
+): Promise<ApiResult<T[]>> {
+  const res = await request<unknown>(path, {
+    method: options.method,
+    auth: true,
+    body: options.body,
+    json: options.json,
+  })
+  if (!res.ok) return res
+  return ok(unwrapList<T>(res.data, descriptor.list).map(descriptor.normalize), res.status)
 }
 
 export const createProject = (input: ProjectInput) =>
@@ -336,6 +290,12 @@ export const deleteArticle = (id: number | string) =>
 
 export const createAboutItem = (input: AboutInput) =>
   mutateResource(ADMIN_ABOUT_KEY, READS.about, { method: "POST", json: input })
+
+export const createAboutItems = (inputs: AboutInput[]) =>
+  mutateResourceList(`${ADMIN_ABOUT_KEY}/bulk`, READS.about, {
+    method: "POST",
+    json: { items: inputs },
+  })
 
 export const updateAboutItem = (id: number | string, input: AboutInput) =>
   mutateResource(adminAboutKey(id), READS.about, { method: "PUT", json: input })
@@ -406,10 +366,7 @@ export const markMessageRead = (id: number | string) =>
 export const updateProfile = (input: ProfileInput) =>
   mutateResource(ADMIN_PROFILE_KEY, READS.profile, { method: "PUT", json: input })
 
-// ── Tags ──────────────────────────────────────────────────────────────────────
 
-// The handler binds `form:"name"`, so this must be sent as form data rather
-// than JSON.
 export function renameTag(id: number | string, name: string) {
   const body = new FormData()
   body.append("name", name)
@@ -419,7 +376,6 @@ export function renameTag(id: number | string, name: string) {
 export const deleteTag = (id: number | string) =>
   request<unknown>(`${ADMIN_TAGS_KEY}/${id}`, { method: "DELETE", auth: true })
 
-// ── Multipart payloads ────────────────────────────────────────────────────────
 
 export function projectFormData(input: {
   title: string

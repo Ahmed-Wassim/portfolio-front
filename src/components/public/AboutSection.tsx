@@ -1,4 +1,5 @@
 import { Section } from "@/components/ui/Section"
+import { AboutParagraphs } from "@/components/ui/AboutParagraphs"
 import { Reveal } from "@/components/ui/Reveal"
 import { StatusPill } from "@/components/public/StatusPill"
 import { site } from "@/config/site"
@@ -36,13 +37,7 @@ export function AboutSection({ paragraphs, offline, stack }: AboutSectionProps) 
             </p>
           </div>
         ) : (
-          <div className="max-w-2xl space-y-4 border-l-4 border-[var(--main)] pl-5">
-            {paragraphs.map((para, i) => (
-              <Reveal key={i} delay={i * 80}>
-                <p className="font-sans text-base leading-relaxed">{para}</p>
-              </Reveal>
-            ))}
-          </div>
+          <AboutParagraphs paragraphs={paragraphs} />
         )}
 
         <Reveal delay={120}>

@@ -3,8 +3,8 @@
 import { useId, useEffect, useState } from "react"
 import useSWR, { useSWRConfig } from "swr"
 import { toast } from "sonner"
-import { Plus, Trash2, ChevronDown, ChevronUp, Pencil } from "lucide-react"
-import { useForm } from "react-hook-form"
+import { Plus, Trash2, ChevronDown, ChevronUp, Pencil, Eye } from "lucide-react"
+import { useForm, useWatch } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import {
@@ -21,6 +21,7 @@ import {
 import { PageHeader } from "@/components/admin/PageHeader"
 import { EmptyState } from "@/components/admin/EmptyState"
 import { ApiErrorBanner } from "@/components/admin/ApiErrorBanner"
+import { SkillGroupCard } from "@/components/public/SkillGroupCard"
 import type { SkillCategory, Skill } from "@/types/api"
 
 const catSchema = z.object({ name: z.string().min(1, "Required"), sort: z.number() })
@@ -41,16 +42,16 @@ export default function AdminSkillsPage() {
     ADMIN_SKILLS_KEY, swrFetcher, { shouldRetryOnError: false }
   )
 
+  const [showPreview, setShowPreview] = useState(false)
   const [expanded, setExpanded] = useState<number | null>(null)
   const [deletingCat, setDeletingCat] = useState<number | null>(null)
   const [deletingSkill, setDeletingSkill] = useState<number | null>(null)
   const [editingCatId, setEditingCatId] = useState<number | null>(null)
   const [editingSkillId, setEditingSkillId] = useState<number | null>(null)
 
-  // Category form. Default sort = max existing + 1, so new categories append to the end
   const nextCatSort = categories?.length
     ? Math.max(...categories.map((c) => c.sort)) + 1
-    : 0
+    : 1
   const catNameId = useId()
   const catSortId = useId()
   const catForm = useForm<CatValues>({
@@ -58,7 +59,6 @@ export default function AdminSkillsPage() {
     defaultValues: { name: "", sort: nextCatSort },
   })
 
-  // When categories resolve from SWR (async), sync the sort field to the next value
   useEffect(() => {
     catForm.reset((prev) => ({ ...prev, sort: nextCatSort }))
   }, [nextCatSort, catForm])
@@ -88,11 +88,69 @@ export default function AdminSkillsPage() {
     }
   }
 
+  const draftCatName = useWatch({ control: catForm.control, name: "name" })
+  const previewCategories: SkillCategory[] = (categories ?? []).map((cat) => ({
+    ...cat,
+    skills: (skills ?? [])
+      .filter((skill) => skill.category_id === cat.id)
+      .sort((a, b) => a.sort - b.sort),
+  }))
+  if (draftCatName.trim()) {
+    previewCategories.push({
+      id: -1,
+      name: draftCatName,
+      sort: nextCatSort,
+      skills: [],
+      created_at: "",
+      updated_at: "",
+    })
+  }
+
   return (
     <div className="p-4 sm:p-8">
-      <PageHeader kicker="ADMIN" title="SKILLS" />
+      <PageHeader
+        kicker="ADMIN"
+        title="SKILLS"
+        action={
+          <button
+            type="button"
+            onClick={() => setShowPreview((value) => !value)}
+            aria-expanded={showPreview}
+            className="btn-brutal btn-brutal-panel focus-brutal inline-flex items-center gap-2"
+          >
+            <Eye size={14} aria-hidden="true" />
+            {showPreview ? "HIDE PREVIEW" : "PREVIEW"}
+          </button>
+        }
+      />
 
-      {/* Add category form */}
+      {showPreview && (
+        <section className="mb-8 border-brutal bg-[var(--panel)]">
+          <div className="flex items-center justify-between border-b-2 border-[var(--ink)] bg-[var(--bg)] px-4 py-2.5">
+            <span className="inline-flex items-center gap-2 font-mono text-xs font-bold tracking-widest">
+              <Eye size={13} aria-hidden="true" />
+              LIVE PREVIEW
+            </span>
+            <span className="font-mono text-[10px] font-bold tracking-widest text-[var(--muted)]">
+              PUBLIC /SKILLS
+            </span>
+          </div>
+          <div className="p-4">
+            {previewCategories.length > 0 ? (
+              <div className="grid grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+                {previewCategories.map((group) => (
+                  <SkillGroupCard key={group.id} group={group} />
+                ))}
+              </div>
+            ) : (
+              <p className="font-mono text-xs text-[var(--muted)] tracking-widest">
+                / PREVIEW EMPTY
+              </p>
+            )}
+          </div>
+        </section>
+      )}
+
       <form
         onSubmit={catForm.handleSubmit(onAddCategory)}
         noValidate
@@ -154,7 +212,6 @@ export default function AdminSkillsPage() {
             const isOpen = expanded === cat.id
             return (
               <div key={cat.id} className={i !== categories.length - 1 ? "border-b-2 border-[var(--ink)]" : ""}>
-                {/* Category row */}
                 {editingCatId === cat.id ? (
                   <EditCategoryInline
                     category={cat}
@@ -196,7 +253,6 @@ export default function AdminSkillsPage() {
                 </div>
                 )}
 
-                {/* Skills list */}
                 {isOpen && (
                   <div className="border-t-2 border-[var(--ink)] bg-[var(--bg)] px-4 py-4">
                     {catSkills.length === 0 && (
@@ -248,10 +304,9 @@ export default function AdminSkillsPage() {
                       ))}
                     </div>
 
-                    {/* Add skill inline */}
                     <AddSkillInline
                       categoryId={cat.id}
-                      nextSort={catSkills.length ? Math.max(...catSkills.map((s) => s.sort)) + 1 : 0}
+                      nextSort={catSkills.length ? Math.max(...catSkills.map((s) => s.sort)) + 1 : 1}
                       onAdded={() => {
                         mutate(ADMIN_SKILLS_KEY)
                         mutate(ADMIN_SKILL_CATEGORIES_KEY)
@@ -268,7 +323,7 @@ export default function AdminSkillsPage() {
   )
 }
 
-function AddSkillInline({ categoryId, nextSort = 0, onAdded }: { categoryId: number; nextSort?: number; onAdded: () => void }) {
+function AddSkillInline({ categoryId, nextSort = 1, onAdded }: { categoryId: number; nextSort?: number; onAdded: () => void }) {
   const nameId = useId()
   const sortId = useId()
   const form = useForm<SkillValues>({

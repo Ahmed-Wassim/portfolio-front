@@ -1,5 +1,6 @@
 import { Section } from "@/components/ui/Section"
 import { Reveal } from "@/components/ui/Reveal"
+import { ExperienceRow } from "@/components/public/ExperienceRow"
 import { StatusPill } from "@/components/public/StatusPill"
 import { site } from "@/config/site"
 import type { Experience } from "@/types/api"
@@ -40,34 +41,11 @@ export function ExperienceSection({ experiences, offline }: ExperienceSectionPro
         <div className="relative border-l-2 border-[var(--ink)] pl-6 sm:pl-8 ml-2 space-y-8">
           {experiences.map((row, i) => (
             <Reveal key={row.id} delay={i * 80}>
-              <div
-                className={`relative ${
-                  i < experiences.length - 1 ? "border-b border-[var(--ghost)] pb-6" : ""
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[32px] sm:-left-[40px] top-1 w-3.5 h-3.5 border-2 border-[var(--ink)] ${
-                    i === 0 ? "bg-[var(--main)] node-pulse" : "bg-[var(--panel)]"
-                  }`}
-                />
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                  <span className="border-2 border-[var(--ink)] bg-[var(--panel)] px-2 py-0.5 font-mono text-xs font-bold tracking-widest shrink-0">
-                    {row.period}
-                  </span>
-                  <span className="font-mono font-black text-lg tracking-tight">
-                    {row.company.toUpperCase()}
-                  </span>
-                  <span className="font-mono text-sm font-bold tracking-widest text-[var(--muted)]">
-                    {row.role.toUpperCase()}
-                  </span>
-                </div>
-                {row.description && (
-                  <p className="font-sans text-sm text-[var(--muted)] pt-3 max-w-2xl leading-relaxed">
-                    {row.description}
-                  </p>
-                )}
-              </div>
+              <ExperienceRow
+                experience={row}
+                isFirst={i === 0}
+                isLast={i === experiences.length - 1}
+              />
             </Reveal>
           ))}
         </div>

@@ -6,6 +6,7 @@ import { z } from "zod"
 import { FormShell } from "@/components/admin/FormShell"
 import { ImagePicker } from "@/components/admin/ImagePicker"
 import { TagInput } from "@/components/admin/TagInput"
+import { ProjectCard } from "@/components/public/ProjectCard"
 import { CheckboxField, TextAreaField, TextField } from "@/components/ui/Field"
 import { useCrudForm } from "@/hooks/useCrudForm"
 import { useUnsavedWarning } from "@/hooks/useUnsavedWarning"
@@ -57,10 +58,25 @@ export function ProjectForm({ project }: ProjectFormProps) {
 
   const {
     register,
+    watch,
     formState: { errors, isSubmitting, isDirty },
   } = form
   useUnsavedWarning(isDirty && !isSubmitting)
   useKeyboardSubmit(formRef)
+
+  const values = watch()
+  const previewProject: Project = {
+    id: project?.id ?? 0,
+    title: values.title,
+    description: values.description,
+    image: project?.image ?? "",
+    link: values.link,
+    github: values.github,
+    tags,
+    featured: values.featured,
+    created_at: project?.created_at ?? "",
+    updated_at: project?.updated_at ?? "",
+  }
 
   return (
     <FormShell
@@ -68,6 +84,8 @@ export function ProjectForm({ project }: ProjectFormProps) {
       isSubmitting={isSubmitting}
       submitLabel={project ? "UPDATE" : "CREATE"}
       formRef={formRef}
+      previewLabel="PUBLIC /WORK"
+      preview={<ProjectCard project={previewProject} index={0} />}
     >
       <ImagePicker
         existing={project?.image}

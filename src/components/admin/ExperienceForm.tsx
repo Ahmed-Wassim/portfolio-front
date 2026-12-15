@@ -4,6 +4,7 @@ import useSWR from "swr"
 import { z } from "zod"
 
 import { FormShell } from "@/components/admin/FormShell"
+import { ExperienceRow } from "@/components/public/ExperienceRow"
 import { NumberField, TextAreaField, TextField } from "@/components/ui/Field"
 import { useCrudForm, useNextSort, useNextSortValue } from "@/hooks/useCrudForm"
 import {
@@ -51,14 +52,36 @@ export function ExperienceForm({ item }: { item?: Experience }) {
     labels: { create: "Experience created.", update: "Experience updated." },
   })
 
-  const { register, formState } = form
+  const { register, watch, formState } = form
 
   useNextSort(form, "sort_order", nextSort, !item)
 
   const { errors, isSubmitting } = formState
 
+  const values = watch()
+  const previewExperience: Experience = {
+    id: item?.id ?? 0,
+    company: values.company,
+    role: values.role,
+    period: values.period,
+    description: values.description,
+    sort_order: values.sort_order,
+    created_at: item?.created_at ?? "",
+    updated_at: item?.updated_at ?? "",
+  }
+
   return (
-    <FormShell onSubmit={submit} isSubmitting={isSubmitting} submitLabel={item ? "UPDATE" : "CREATE"}>
+    <FormShell
+      onSubmit={submit}
+      isSubmitting={isSubmitting}
+      submitLabel={item ? "UPDATE" : "CREATE"}
+      previewLabel="PUBLIC /EXPERIENCE"
+      preview={
+        <div className="relative border-l-2 border-[var(--ink)] pl-6 sm:pl-8 ml-2">
+          <ExperienceRow experience={previewExperience} isFirst isLast />
+        </div>
+      }
+    >
       <TextField
         label="COMPANY"
         disabled={isSubmitting}
