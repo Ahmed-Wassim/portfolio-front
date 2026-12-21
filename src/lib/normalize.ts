@@ -192,7 +192,6 @@ export function normalizeVisitStats(raw: unknown): VisitStats {
     per_day: asDays(pick(r, "per_day")),
     top_paths: asBuckets(pick(r, "top_paths")),
     top_referrers: asBuckets(pick(r, "top_referrers")),
-    by_country: asBuckets(pick(r, "by_country")),
     by_device: asBuckets(pick(r, "by_device")),
   }
 }
@@ -203,7 +202,6 @@ export function normalizeVisit(raw: unknown): Visit {
     id: asNumber(pick(r, "id", "ID")),
     path: asString(pick(r, "path")),
     referrer_host: asString(pick(r, "referrer_host")),
-    country: asString(pick(r, "country")),
     device: asString(pick(r, "device")),
     browser: asString(pick(r, "browser")),
     os: asString(pick(r, "os")),

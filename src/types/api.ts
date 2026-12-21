@@ -65,7 +65,6 @@ export type VisitStats = {
   per_day: VisitDayPoint[]
   top_paths: VisitBucket[]
   top_referrers: VisitBucket[]
-  by_country: VisitBucket[]
   by_device: VisitBucket[]
 }
 
@@ -73,7 +72,6 @@ export type Visit = {
   id: number
   path: string
   referrer_host: string
-  country: string
   device: string
   browser: string
   os: string

@@ -173,11 +173,6 @@ export default function AdminAnalyticsPage() {
               emptyLabel="No referrers yet."
             />
             <BucketPanel
-              title="COUNTRIES"
-              buckets={stats.by_country}
-              emptyLabel="No country data yet."
-            />
-            <BucketPanel
               title="DEVICES"
               buckets={stats.by_device}
               emptyLabel="No device data yet."
@@ -205,9 +200,6 @@ export default function AdminAnalyticsPage() {
             >
               <span className="font-mono text-xs font-bold truncate flex-1 min-w-[10rem]">
                 {visit.path}
-              </span>
-              <span className="font-mono text-[11px] text-[var(--muted)]">
-                {visit.country || "--"}
               </span>
               <span className="font-mono text-[11px] text-[var(--muted)]">
                 {visit.browser} / {visit.os}
