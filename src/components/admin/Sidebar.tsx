@@ -16,6 +16,7 @@ import {
   FileDown,
   Tags,
   ExternalLink,
+  ChartColumn,
 } from "lucide-react"
 import { clearToken } from "@/lib/api"
 import { cn } from "@/lib/utils"
@@ -30,6 +31,7 @@ const navGroups = [
     heading: "OVERVIEW",
     items: [
       { label: "DASHBOARD", href: "/admin", icon: LayoutDashboard, exact: true },
+      { label: "ANALYTICS", href: "/admin/analytics", icon: ChartColumn, exact: false },
     ],
   },
   {

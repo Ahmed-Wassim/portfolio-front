@@ -147,8 +147,8 @@ export default function AdminDashboardPage() {
       />
 
       {isLoading && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          {[0, 1, 2].map((i) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[0, 1, 2, 3].map((i) => (
             <div key={i} className="border-brutal bg-[var(--panel)] p-6 animate-pulse">
               <div className="h-3 w-20 bg-[var(--ghost)] mb-3" />
               <div className="h-10 w-16 bg-[var(--ghost)]" />
@@ -162,7 +162,7 @@ export default function AdminDashboardPage() {
       )}
 
       {data && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <StatCard
             label="PROJECTS"
             value={data.projects}
@@ -187,6 +187,12 @@ export default function AdminDashboardPage() {
             href="/admin/messages"
             highlight={data.unread_messages > 0 ? "danger" : undefined}
             hint={data.unread_messages > 0 ? "NEEDS REVIEW" : "ALL CAUGHT UP"}
+          />
+          <StatCard
+            label="VISITS TODAY"
+            value={data.visits_today}
+            href="/admin/analytics"
+            hint={`${data.unique_today} UNIQUE`}
           />
         </div>
       )}

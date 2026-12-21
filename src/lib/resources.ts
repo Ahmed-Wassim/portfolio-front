@@ -13,6 +13,8 @@ import {
   normalizeSkillCategory,
   normalizeSocial,
   normalizeTag,
+  normalizeVisitPage,
+  normalizeVisitStats,
 } from "@/lib/normalize"
 import { ApiError } from "@/types/api"
 import type {
@@ -86,7 +88,17 @@ export const ADMIN_SKILLS_KEY = "/api/admin/skills"
 export const ADMIN_EXPERIENCES_KEY = "/api/admin/experiences"
 export const ADMIN_SOCIALS_KEY = "/api/admin/socials"
 export const ADMIN_CV_KEY = "/api/admin/cv"
+export const ADMIN_VISITS_KEY = "/api/admin/visits"
+export const ADMIN_VISIT_STATS_KEY = "/api/admin/visits/stats"
 export const DASHBOARD_KEY = "/api/admin/dashboard"
+
+export function adminVisitStatsKey(days: number) {
+  return `${ADMIN_VISIT_STATS_KEY}?days=${days}`
+}
+
+export function adminVisitsKey(page = 1, pageSize = 10) {
+  return `${ADMIN_VISITS_KEY}?page=${page}&page_size=${pageSize}`
+}
 
 export const PUBLIC_PROJECTS_KEY = "/api/projects"
 export const PUBLIC_ARTICLES_KEY = "/api/articles"
@@ -158,6 +170,8 @@ function normalizeDashboard(payload: unknown) {
     projects: asNumber(pick(raw, "projects")),
     articles: asNumber(pick(raw, "articles")),
     unread_messages: asNumber(pick(raw, "unread_messages")),
+    visits_today: asNumber(pick(raw, "visits_today")),
+    unique_today: asNumber(pick(raw, "unique_today")),
   }
 }
 
@@ -168,6 +182,9 @@ export async function swrFetcher<T = unknown>(key: string): Promise<T> {
   if (!res.ok) throw new ApiError(res.error, res.status)
 
   if (path === DASHBOARD_KEY) return normalizeDashboard(res.data) as T
+
+  if (path.startsWith(ADMIN_VISIT_STATS_KEY)) return normalizeVisitStats(res.data) as T
+  if (path.startsWith(ADMIN_VISITS_KEY)) return normalizeVisitPage(res.data) as T
 
   const route = resolveRoute(path)
   if (!route) return res.data as T

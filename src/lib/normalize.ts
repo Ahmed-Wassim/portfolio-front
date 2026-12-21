@@ -12,6 +12,11 @@ import type {
   SkillCategory,
   Social,
   Tag,
+  Visit,
+  VisitBucket,
+  VisitDayPoint,
+  VisitPage,
+  VisitStats,
 } from "@/types/api"
 
 export function normalizeProject(raw: unknown): Project {
@@ -151,5 +156,69 @@ export function normalizeCV(raw: unknown): CV {
     file_name: asString(pick(r, "file_name", "FileName")),
     created_at: asString(pick(r, "created_at", "CreatedAt")),
     updated_at: asString(pick(r, "updated_at", "UpdatedAt")),
+  }
+}
+
+export function normalizeVisitBucket(raw: unknown): VisitBucket {
+  const r = asRecord(raw)
+  return {
+    key: asString(pick(r, "key")),
+    views: asNumber(pick(r, "views")),
+  }
+}
+
+export function normalizeVisitDayPoint(raw: unknown): VisitDayPoint {
+  const r = asRecord(raw)
+  return {
+    date: asString(pick(r, "date")),
+    views: asNumber(pick(r, "views")),
+    unique: asNumber(pick(r, "unique")),
+  }
+}
+
+export function normalizeVisitStats(raw: unknown): VisitStats {
+  const r = asRecord(raw)
+  const asBuckets = (value: unknown) =>
+    Array.isArray(value) ? value.map(normalizeVisitBucket) : []
+  const asDays = (value: unknown) =>
+    Array.isArray(value) ? value.map(normalizeVisitDayPoint) : []
+
+  return {
+    days: asNumber(pick(r, "days")),
+    views_total: asNumber(pick(r, "views_total")),
+    unique_sessions: asNumber(pick(r, "unique_sessions")),
+    views_today: asNumber(pick(r, "views_today")),
+    unique_today: asNumber(pick(r, "unique_today")),
+    per_day: asDays(pick(r, "per_day")),
+    top_paths: asBuckets(pick(r, "top_paths")),
+    top_referrers: asBuckets(pick(r, "top_referrers")),
+    by_country: asBuckets(pick(r, "by_country")),
+    by_device: asBuckets(pick(r, "by_device")),
+  }
+}
+
+export function normalizeVisit(raw: unknown): Visit {
+  const r = asRecord(raw)
+  return {
+    id: asNumber(pick(r, "id", "ID")),
+    path: asString(pick(r, "path")),
+    referrer_host: asString(pick(r, "referrer_host")),
+    country: asString(pick(r, "country")),
+    device: asString(pick(r, "device")),
+    browser: asString(pick(r, "browser")),
+    os: asString(pick(r, "os")),
+    session_id: asString(pick(r, "session_id")),
+    created_at: asString(pick(r, "created_at", "CreatedAt")),
+  }
+}
+
+export function normalizeVisitPage(raw: unknown): VisitPage {
+  const r = asRecord(raw)
+  const visits = Array.isArray(r.visits) ? r.visits.map(normalizeVisit) : []
+  return {
+    visits,
+    total: asNumber(pick(r, "total")),
+    page: asNumber(pick(r, "page")),
+    page_size: asNumber(pick(r, "page_size")),
   }
 }

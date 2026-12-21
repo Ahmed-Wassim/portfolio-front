@@ -41,6 +41,51 @@ export type Dashboard = {
   projects: number
   articles: number
   unread_messages: number
+  visits_today: number
+  unique_today: number
+}
+
+export type VisitBucket = {
+  key: string
+  views: number
+}
+
+export type VisitDayPoint = {
+  date: string
+  views: number
+  unique: number
+}
+
+export type VisitStats = {
+  days: number
+  views_total: number
+  unique_sessions: number
+  views_today: number
+  unique_today: number
+  per_day: VisitDayPoint[]
+  top_paths: VisitBucket[]
+  top_referrers: VisitBucket[]
+  by_country: VisitBucket[]
+  by_device: VisitBucket[]
+}
+
+export type Visit = {
+  id: number
+  path: string
+  referrer_host: string
+  country: string
+  device: string
+  browser: string
+  os: string
+  session_id: string
+  created_at: string
+}
+
+export type VisitPage = {
+  visits: Visit[]
+  total: number
+  page: number
+  page_size: number
 }
 
 export type Tag = {
