@@ -29,7 +29,7 @@ function toHref(raw: string): string {
   const value = raw.trim()
   if (z.string().email().safeParse(value).success) return `mailto:${value}`
   if (/^[+\d][\d\s\-().]{4,}$/.test(value)) {
-    return `tel:${value.replace(/[\s\-.()]/g, "")}`
+    return `https://wa.me/${value.replace(/\D/g, "")}`
   }
   return value
 }

@@ -6,6 +6,12 @@ interface SocialLinksProps {
   className?: string
 }
 
+function socialHref(href: string): string {
+  if (!href.toLowerCase().startsWith("tel:")) return href
+  const digits = href.slice(4).replace(/\D/g, "")
+  return digits ? `https://wa.me/${digits}` : href
+}
+
 export function SocialLinks({ links, className }: SocialLinksProps) {
   return (
     <div
@@ -18,7 +24,7 @@ export function SocialLinks({ links, className }: SocialLinksProps) {
         return (
           <a
             key={social.label}
-            href={social.href}
+            href={socialHref(social.href)}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-brutal btn-brutal-panel focus-brutal text-xs inline-flex items-center gap-1.5 !px-3 !py-2"
