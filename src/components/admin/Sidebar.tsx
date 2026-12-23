@@ -71,7 +71,7 @@ export function Sidebar({ unreadCount }: SidebarProps) {
   }
 
   return (
-    <aside className="w-14 sm:w-56 shrink-0 border-r-2 border-[var(--ink)] bg-[var(--panel)] flex flex-col min-h-dvh">
+    <aside className="w-14 sm:w-56 h-full shrink-0 overflow-hidden border-r-2 border-[var(--ink)] bg-[var(--panel)] flex flex-col">
       <div className="border-b-2 border-[var(--ink)] px-4 py-4 flex items-center justify-center sm:justify-start">
         <div className="hidden sm:block">
           <p className="font-mono text-xs text-[var(--muted)] tracking-widest">ADMIN</p>

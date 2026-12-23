@@ -8,10 +8,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const unreadCount = data?.unread_messages ?? 0
 
   return (
-    <div className="flex min-h-dvh bg-[var(--bg)]">
+    <div className="flex h-dvh overflow-hidden bg-[var(--bg)]">
       <Sidebar unreadCount={unreadCount} />
 
-      <main id="main" className="flex-1 min-w-0 overflow-x-hidden overflow-y-auto relative">
+      <main id="main" className="relative h-full min-w-0 flex-1 overflow-y-auto overflow-x-hidden">
         {children}
       </main>
     </div>
