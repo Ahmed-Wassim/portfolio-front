@@ -1,11 +1,6 @@
-services:
+﻿services:
   portfolio-next:
-    build:
-      context: .
-      network: host
-      args:
-        NEXT_PUBLIC_API_URL: https://api.ahmedwassim.com
-    image: portfolio-next:${IMAGE_TAG:-prod}
+    image: ghcr.io/ahmed-wassim/portfolio-next:${IMAGE_TAG:?set IMAGE_TAG}
     container_name: portfolio-next
     restart: unless-stopped
     stop_grace_period: 30s
@@ -28,7 +23,6 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-
 networks:
   proxy:
     external: true
